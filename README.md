@@ -1,79 +1,34 @@
-# PIMA-VS2ASIR — Rutoletum
+# Rutoletum | PIMA-VS2ASIR
 
-Repositorio del proyecto intermodular de 2.º de ASIR. Rutoletum es una aplicación de rutas turísticas de Toledo que utiliza WordPress y OSRM.
+**Automatización Git y Git LFS para el equipo · versión 2.0**
 
-## 1. Guía rápida para el equipo
+Proyecto intermodular de 2.º de ASIR: aplicación de rutas turísticas de Toledo con WordPress y OSRM. Esta guía sustituye el README anterior y el LEEME.txt del control LFS. Los tres lanzadores utilizan el mismo motor PowerShell.
 
-| Archivo | Cuándo ejecutarlo | Qué hace |
+## 1. Guía rápida
+
+| Archivo | Cuándo | Qué hace |
 | --- | --- | --- |
-| `Configurar-Git.bat` | Solo la primera vez | Configura la identidad de Git, inicializa LFS y prepara tu rama personal. |
-| `Actualizar-Proyecto.bat` | Antes de trabajar | Integra las novedades de tu rama remota y de `main` y descarga los objetos LFS necesarios. |
-| `Subir-Cambios.bat` | Al terminar de trabajar | Prepara los cambios, crea un commit y lo sube a tu rama personal. |
-| `Git-Equipo.ps1` | No se ejecuta directamente en el uso normal | Contiene la lógica que llaman los tres archivos BAT. |
+| `Configurar-Git.bat` | Primera vez por clon; repetir si falta configuración | Detecta/instala Git y LFS, configura identidad y rama personal. |
+| `Actualizar-Proyecto.bat` | Antes de empezar | Descarga cambios e integra `main` en la rama personal. No hace push. |
+| `Subir-Cambios.bat` | Al terminar | Detecta archivos grandes, prepara LFS, valida, confirma commit y push. |
+| `Git-Equipo.ps1` | Motor interno | Lógica compartida. También ofrece diagnóstico. |
+| `README.md` | Consulta | Único manual del equipo. |
 
-## 2. Primera instalación (Windows)
+No se necesitan los antiguos `Comprobar-LFS.bat`, `Comprobar-LFS.ps1`, `Validar-Commit-LFS.bat`, `Revisar-Commits-LFS.bat` ni `LEEME.txt`. No se ejecutan automáticamente ni se borran por el nuevo sistema.
 
-1. Instala [Git para Windows](https://git-scm.com/download/win). Conserva Git LFS y Git Credential Manager en la instalación.
-2. Acepta la invitación al repositorio privado desde tu propia cuenta de GitHub.
-3. Abre PowerShell en la carpeta donde quieras guardar el proyecto y ejecuta:
+## 2. Instalación de la nueva versión (responsable del repositorio)
 
-   ```powershell
-   git --version
-   git lfs version
-   git lfs install
-   git clone https://github.com/PIMA-VS2ASIR/PIMA-VS2ASIR.git
-   cd PIMA-VS2ASIR
-   ```
+1. Trabaja en tu rama personal `equipo/usuario`, con un estado conocido y sin una operación Git pendiente. Si conservas cambios de la versión antigua, revísalos y haz una copia fuera del repositorio antes de reemplazar nada.
+2. Extrae los **cinco archivos** del ZIP directamente en la raíz del clon (no en una subcarpeta). Sustituye los tres BAT, `Git-Equipo.ps1` y el README anteriores. Retira manualmente los cinco archivos antiguos del control separado si están presentes y no contienen modificaciones que necesites conservar.
+3. No sustituyas `.gitattributes`, `.gitignore`, archivos de OSRM, WordPress ni Docker. No borres `.git`.
+4. Comprueba `git status`, `git diff --stat` y revisa el código. Prueba la versión en un clon de pruebas antes de distribuirla. Después, publica las modificaciones en tu rama y crea un Pull Request hacia `main`. Si el administrador aún no tiene su rama/configuración, configúrala **antes** de copiar el paquete, o prepara el cambio manualmente con ayuda; el modo Configurar no permite cambiar de rama con archivos modificados.
+5. Una vez aprobado e integrado el Pull Request, los compañeros deben obtener la nueva versión del conjunto completo. No mezclar BAT de una versión con el PS1 de otra.
 
-   Si Git Credential Manager solicita autenticación, inicia sesión con tu cuenta de GitHub. No compartas contraseñas ni tokens.
-
-4. Abre la carpeta clonada y haz doble clic en `Configurar-Git.bat`, o ejecuta:
-
-   ```powershell
-   .\Configurar-Git.bat
-   ```
-
-5. Introduce tu usuario de GitHub (sin `@`), tu nombre y un correo asociado a tu cuenta. Puedes utilizar el correo `noreply` que aparece en GitHub > Settings > Emails.
-6. Comprueba que aparece `Configuracion terminada. Tu rama: equipo/tuusuario`.
-
-La primera descarga puede tardar debido a los datos de OSRM. Necesitas espacio disponible y acceso a los objetos de Git LFS. No utilices **Download ZIP** para sustituir el clonado: los scripts necesitan el repositorio Git local.
-
-Si ya tienes un clon, no lo borres. Guarda primero tus cambios y consulta con el responsable si tienes trabajo pendiente o todavía no tienes los scripts actualizados.
-
-## 3. Rutina diaria
-
-### Antes de trabajar
-
-1. Ejecuta `Actualizar-Proyecto.bat` desde la raíz del repositorio.
-2. Comprueba que termina correctamente. Si hay cambios pendientes, el script se detendrá: no los borres.
-3. Modifica los archivos necesarios de la aplicación.
-
-### Al terminar
-
-1. Guarda todos los archivos en el editor.
-2. Ejecuta `Subir-Cambios.bat`.
-3. Revisa la lista de archivos y confirma con `S` si es correcta. Se incluyen todos los cambios no ignorados, también las eliminaciones.
-4. Escribe un mensaje descriptivo, por ejemplo: `Mejorado el filtro de rutas`.
-5. Confirma nuevamente con `S`. Si se solicita autenticación, inicia sesión.
-6. Comprueba que aparece `Subida correcta a equipo/tuusuario`.
-
-Si cancelas después de preparar los archivos, estos quedan preparados localmente. Si falla la subida después de crear un commit, el commit sigue guardado en tu equipo.
-
-### Incorporar los cambios a main
-
-1. Abre el [repositorio en GitHub](https://github.com/PIMA-VS2ASIR/PIMA-VS2ASIR).
-2. En Pull requests, pulsa New pull request (o Compare & pull request si aparece).
-3. Selecciona `main` como rama base y `equipo/tuusuario` como rama de comparación.
-4. Revisa **Files changed**, escribe un título y una descripción y crea el Pull Request.
-5. Otro compañero con permisos debe revisar y aprobar los cambios. No apruebes tu propio Pull Request.
-6. Una vez resueltos los comentarios y conflictos, integra el Pull Request cuando GitHub lo permita.
-
-Las ramas `equipo/usuario` se reutilizan. Para este flujo recomendamos **Create a merge commit**, si está habilitado, y no borrar la rama personal tras la fusión. Así `main` conserva la ascendencia de los commits de la rama y la siguiente actualización resulta más sencilla.
-
-## 4. Organización del repositorio
+Ejemplo de estructura final (se muestran archivos relevantes):
 
 ```text
 PIMA-VS2ASIR/
+├── .git/
 ├── .gitattributes
 ├── .gitignore
 ├── Configurar-Git.bat
@@ -84,91 +39,186 @@ PIMA-VS2ASIR/
 ├── toledo-rutas/
 │   ├── .gitattributes
 │   ├── .gitignore
+│   ├── compose.yaml
 │   ├── osrm-data/
 │   └── wordpress/
 ├── v0.1a/
 └── v0.2a/
 ```
 
-Se muestran los archivos y directorios relevantes, no todo el contenido del repositorio.
-
-- `main`: versión oficial del proyecto.
-- `equipo/usuario`: rama personal de cada colaborador.
-- `toledo-rutas/`: aplicación actual.
-- `v0.1a/` y `v0.2a/`: versiones anteriores; no modificarlas sin acordarlo con el equipo.
-
-## 5. Git LFS
-
-Las reglas existentes del repositorio son:
-
-En `.gitattributes`:
-
-```gitattributes
-*.osm.pbf filter=lfs diff=lfs merge=lfs -text
-```
-
-En `toledo-rutas/.gitattributes`:
-
-```gitattributes
-osrm-data/* filter=lfs diff=lfs merge=lfs -text
-```
-
-Git LFS almacena los objetos gestionados por estas reglas fuera de los blobs ordinarios de Git; el historial de Git contiene punteros con el hash SHA-256 y el tamaño del objeto. La segunda regla cubre los archivos directamente dentro de `osrm-data/`, no sus posibles subdirectorios.
-
-No elimines estas reglas ni regeneres los datos de OSRM sin coordinarte con el equipo. LFS no gestiona automáticamente todos los archivos pesados del repositorio: para otros formatos hay que definir reglas adecuadas. El almacenamiento y la transferencia de LFS están sujetos a los límites de la cuenta.
-
-Comandos de diagnóstico (no necesarios en el uso diario):
+Para un compañero con clon existente y limpio que aún está en `main`, obtener la nueva versión sin el antiguo lanzador:
 
 ```powershell
-git lfs track
-git lfs ls-files
-git lfs fsck --objects HEAD
-git lfs fsck --pointers HEAD
+git status
+git pull --ff-only origin main
+.\Configurar-Git.bat
 ```
 
-## 6. Seguridad y buenas prácticas
+Si está en su rama personal y el clon está limpio, tiene Git y LFS operativos, y no hay commits pesados pendientes:
 
-- Utiliza tu propia cuenta y rama. No hagas push directamente a `main`.
-- Revisa los archivos antes de confirmar; no subas contraseñas, tokens, claves privadas, archivos `.env` ni datos personales innecesarios.
-- Respeta `.gitignore` y `.gitattributes`. `.gitignore` no elimina del control de versiones los archivos que ya estaban registrados.
-- Evita trabajar simultáneamente en la misma rama desde varios equipos o modificar los mismos archivos que otro compañero sin coordinarte.
-- No utilices `git push --force`, `git reset --hard` o comandos que descarten cambios para resolver errores.
-- Ejecuta los scripts únicamente desde el repositorio de confianza. Los BAT llaman a PowerShell con `-ExecutionPolicy Bypass` para ese proceso; no cambian la política global de Windows. Revisa el contenido si se modifica.
+```powershell
+git fetch origin
+git merge --ff-only origin/equipo/TUUSUARIO  # solo si esa rama existe en GitHub
+git merge --no-edit origin/main
+```
 
-## 7. Errores frecuentes
+Detenerse ante cualquier error. No ejecutar el siguiente comando si falla el anterior. No usar estos merges con cambios locales o conflictos; pedir ayuda. Si el script antiguo ya funciona, también puede usarse para actualizar. Al recibir la nueva versión, ejecutar Configurar solo si no existe `equipo.rama` o es incorrecta.
 
-| Mensaje o problema | Qué hacer |
-| --- | --- |
-| Git no se reconoce | Instala Git para Windows y abre otra terminal. |
-| Git LFS no está disponible | Comprueba que Git LFS está instalado. Ejecuta `git lfs version`. |
-| Error de autenticación o repositorio no encontrado | Comprueba la invitación y la cuenta con la que has iniciado sesión. |
-| No estás en tu rama configurada | Comprueba `git branch --show-current`. No cambies de rama con trabajo pendiente sin ayuda. |
-| Hay cambios locales al actualizar | Guarda tu trabajo y súbelo mediante el script antes de actualizar, si es adecuado. |
-| Conflicto al integrar main | El script intenta cancelar la fusión. Pide ayuda al responsable antes de continuar. |
-| La rama ha divergido / fast-forward no posible | No fuerces el push. Pide ayuda para integrar los commits locales y remotos. |
-| Fallo de LFS | Revisa la conexión, el espacio, los permisos y los límites de LFS. Conserva los archivos originales. |
-| El Pull Request no permite fusionar | Comprueba aprobaciones, conversaciones pendientes, conflictos y reglas de `main`. |
+## 3. Primera instalación en Windows
 
-Para pedir ayuda, envía el mensaje de error y la salida de:
+Requisitos: Windows con PowerShell 5.1, acceso a GitHub, espacio para los mapas y Git/Git LFS actuales. Cada persona usa su propia cuenta de GitHub. Aceptar primero la invitación al repositorio privado.
+
+### Si no tienes Git o Git LFS (antes de clonar)
+
+Puedes utilizar los dos archivos `Configurar-Git.bat` y `Git-Equipo.ps1` del paquete en una carpeta temporal **fuera del futuro clon**. Desde esa carpeta, abre PowerShell y ejecuta:
+
+```powershell
+.\Configurar-Git.bat -SoloInstalar
+```
+
+El asistente comprueba Git y LFS. Si falta uno, ofrece instalarlo mediante WinGet (`Git.Git` o `GitHub.GitLFS`). No instala nada sin tu confirmación. Si realiza una instalación, cierra y vuelve a abrir el lanzador para que Windows actualice PATH. Repite el comando hasta que indique que Git y LFS están listos. `-SoloInstalar` ejecuta `git lfs install` para el usuario, sin necesitar un clon; no modifica ramas ni clona nada. Si ya hay hooks personalizados, no se fuerzan: consulta al responsable si aparece un error.
+
+Alternativa si WinGet no está disponible o está restringido:
+
+- Git para Windows: https://git-scm.com/install/windows (mantener Git LFS y Git Credential Manager en la instalación).
+- Git LFS, si aún falta: https://git-lfs.com/ o https://github.com/git-lfs/git-lfs/releases
+
+Después de instalar, abrir una nueva terminal y comprobar:
+
+```powershell
+git --version
+git lfs version
+git lfs install
+```
+
+### Clonar y configurar
+
+Desde la carpeta donde quieras guardar el proyecto:
+
+```powershell
+git clone https://github.com/PIMA-VS2ASIR/PIMA-VS2ASIR.git
+cd PIMA-VS2ASIR
+.\Configurar-Git.bat
+```
+
+No usar Download ZIP como sustituto del clonado. Si se solicita autenticación, entrar con tu cuenta mediante Git Credential Manager; no compartir contraseñas ni tokens. La descarga puede tardar y consumir espacio/cuota de LFS.
+
+Introduce tu usuario de GitHub (sin `@`), tu nombre para los commits y tu correo asociado a GitHub (puedes usar el noreply de Settings > Emails). El asistente crea o recupera `equipo/usuario`, descarga LFS y guarda la identidad y `equipo.rama` en `.git/config`, solo para este clon. No hace push. Si falta Git o LFS en un clon existente, también ofrece instalarlo desde Configurar. Debe quedar:
+
+```text
+Configuracion terminada. Tu rama: equipo/usuario
+```
+
+Comprueba `git status`, `git branch --show-current` y `git config --local --get equipo.rama`. Si el clon no está limpio, no fuerces el cambio de rama: consulta la sección 7. No tienes que repetir Configurar cada día. No ejecutes varios scripts al mismo tiempo.
+
+## 4. Rutina diaria
+
+**Antes de trabajar:** ejecutar `Actualizar-Proyecto.bat`. Exige tu rama personal y árbol limpio, hace fetch de origin, integra la rama personal remota con `--ff-only` si existe e incorpora `origin/main` con un merge normal. Descarga LFS y valida los punteros del commit resultante. No hace push. Si un merge de main iniciado con el árbol limpio entra en conflicto, intenta cancelarlo y se detiene. Si hay divergencia con la rama personal remota, pide ayuda; no fuerza merges ni pushes.
+
+**Después de trabajar:** guarda el código y ejecuta `Subir-Cambios.bat`. El orden es:
+
+1. Verificar Git/LFS, rama personal, bloqueos y operaciones pendientes.
+2. Actualizar las referencias remotas y revisar objetos de commits locales pendientes de publicar. Si ya contienen blobs pesados, detenerse antes de crear otro commit.
+3. Detectar eliminaciones masivas y listar cambios y candidatos LFS. Revisar la lista; no subir secretos, backups o datos innecesarios. Confirmar con `S` para preparar todo lo que no esté ignorado (incluye borrados y cambios ya preparados).
+4. Registrar los candidatos nuevos mediante `git lfs track --filename` cuando no exista una regla efectiva, normalizar los candidatos rastreados y preparar con `git add -A`. Se incluyen los cambios de `.gitattributes` en el mismo commit. Se valida el índice y se muestra el resumen y las rutas.
+5. Introducir un mensaje descriptivo (p. ej. `Mejorado el filtro de rutas`) y confirmar con `S` para crear el commit. Si no existen cambios, se pueden subir commits pendientes.
+6. Volver a consultar origin e integrar la rama personal remota solo por fast-forward; validar índice, punteros y objetos salientes. Confirmar la subida con `S`. Se utiliza `git push -u origin HEAD:refs/heads/equipo/usuario`, nunca main ni test.
+
+Si cancelas después de preparar, los cambios quedan preparados. Si cancelas después del commit o falla el push, el commit sigue en tu ordenador. Puedes volver a ejecutar Subir tras corregir el problema; no crees commits repetidos a ciegas. El script no ignora errores ni realiza una subida forzada.
+
+**Pull Request:** entra en https://github.com/PIMA-VS2ASIR/PIMA-VS2ASIR, abre Pull requests > New pull request, selecciona `main` como base y `equipo/usuario` como compare. Revisa Files changed, añade descripción y pide aprobación a otro compañero. No apruebes tu propio PR. Para ramas personales reutilizadas, recomendamos Create a merge commit (si está disponible) y no borrar la rama personal después. `test` queda disponible para pruebas según el acuerdo del equipo; el flujo de estos lanzadores conserva el destino `main` del README original. Si decidís pasar primero por `test`, debe acordarse y adaptarse el flujo.
+
+## 5. Git LFS integrado
+
+Git LFS conserva punteros pequeños en Git y los datos pesados en almacenamiento LFS. Las reglas descritas en el README original son `*.osm.pbf filter=lfs diff=lfs merge=lfs -text` en la raíz y `osrm-data/* filter=lfs diff=lfs merge=lfs -text` en `toledo-rutas/.gitattributes` (esta última cubre archivos directamente dentro de esa carpeta). No se recibieron los archivos de atributos para verificar que sigan exactamente así: el motor consulta las reglas efectivas con `git check-attr` y no sustituye los archivos.
+
+Se detectan archivos de **50 MiB o más**, los formatos `.osm.pbf`, `.osrm`, `.osrm.*` incluso si son pequeños, y los archivos con reglas LFS existentes que necesitan preparación. Se revisan los archivos rastreados y los nuevos no ignorados. Los candidatos que no tengan filtro LFS se registran individualmente, no por una extensión genérica. Se normalizan los candidatos rastreados; no se vacía el índice ni se reindexa todo el repositorio. Antes de confirmar se valida que los blobs normales del índice estén por debajo del umbral y que las rutas LFS tengan punteros canónicos (los archivos vacíos son un caso especial válido). Se revisan también los punteros de los commits salientes.
+
+Los límites del almacenamiento y transferencia LFS dependen de la cuenta. No es una forma de subir copias privadas, datos innecesarios o todos los archivos del disco. `.gitignore` no deja de rastrear archivos ya registrados. La validación no es un escáner de secretos ni garantiza que todos los datos LFS estén descargados o que el servidor admita la subida. El umbral es preventivo, no una medición del pack comprimido. Se muestra el volumen acumulado sin comprimir de blobs nuevos respecto a origin y se pide confirmación si llega a 250 MiB. No garantiza evitar todo HTTP 408.
+
+El umbral puede reducirse si se acuerda con el equipo:
+
+```powershell
+.\Subir-Cambios.bat -UmbralMiB 25
+```
+
+No elevarlo sin valorar las restricciones del servidor. Se aplica el mismo umbral a la preparación, índice e historial de esa ejecución.
+
+## 6. Diagnóstico y mantenimiento
+
+Sin otro BAT, desde la raíz y una terminal PowerShell:
+
+```powershell
+powershell.exe -NoProfile -File .\Git-Equipo.ps1 -Modo Diagnostico
+```
+
+Usa las referencias remotas locales; si quieres actualizar la comparación, ejecuta antes `git fetch --prune origin`. No añade reglas, no prepara archivos, no hace commit ni push. Lista candidatos, comprueba los objetos salientes y después el índice; si la primera validación falla, se detiene. Las referencias podrían estar desactualizadas si no haces fetch.
+
+Comandos útiles:
 
 ```powershell
 git status
 git branch -vv
-git log -1 --oneline
+git config --local --get equipo.rama
+git lfs status
+git lfs track
+git lfs ls-files
+git lfs fsck --dry-run --pointers HEAD
+git lfs fsck --dry-run --objects HEAD
+git log --oneline HEAD --not --remotes=origin
 ```
 
-Oculta credenciales y datos privados antes de compartir capturas.
+Códigos del lanzador: `0` ejecución correcta o cancelación voluntaria sin error; `1` error y operación detenida; `2` instalación completada, cerrar y reabrir el lanzador. Los errores de Git muestran el comando exacto y el código; `git config --get`, `show-ref --quiet` y `diff --quiet` tratan sus códigos esperados por separado.
 
-## 8. Funcionamiento técnico
+## 7. Errores frecuentes
 
-- **Configurar:** verifica Git, LFS y el repositorio; ejecuta `git lfs install --local`, obtiene referencias remotas, crea o recupera `equipo/usuario`, sincroniza sin reescribir historial, descarga LFS y guarda la identidad y `equipo.rama` en la configuración local.
-- **Actualizar:** exige una rama personal configurada y un directorio de trabajo limpio; ejecuta `git fetch --prune origin`, integra la rama remota personal con `git merge --ff-only` si existe, incorpora `origin/main` con `git merge --no-edit`, descarga LFS y comprueba los punteros. No hace push.
-- **Subir:** comprueba la rama configurada, solicita confirmación, prepara los archivos con `git add -A`, crea un commit si hay cambios preparados, sincroniza la rama personal remota sin reescribir el historial, comprueba punteros LFS y ejecuta `git push -u origin` hacia la rama personal. Si no hay cambios nuevos, también permite subir commits pendientes.
-- **Protección de main:** el ruleset `proteccion-main` se ha configurado para exigir Pull Requests con revisión y bloquear force pushes y eliminaciones. Su aplicación efectiva depende del plan y del estado de las reglas de GitHub.
-- **Despliegue:** esta automatización prepara el flujo colaborativo. Un futuro workflow de GitHub Actions puede desplegar los cambios aprobados de `main` con Docker y descargar los objetos LFS mediante `lfs: true` en el paso de checkout. Los scripts no despliegan la aplicación por sí mismos.
+| Error | Qué hacer |
+| --- | --- |
+| `Modo Actualizar` no pertenece a ValidateSet | Sustituir BAT y PS1 por el conjunto de la misma versión. |
+| Falta `equipo.rama` | Ejecutar Configurar con el árbol limpio; comprobar rama e identidad. |
+| Git LFS no existe | Configurar ofrece instalación. Cerrar y abrir de nuevo tras instalar. |
+| `index.lock` | Cerrar las otras operaciones Git y comprobar procesos. No borrar el lock si hay una operación activa. |
+| Muchos `deleted` y `untracked` para los mismos archivos | No ejecutar commit, clean ni push. Revisar con el responsable; `git restore --staged .` puede recuperar el índice sin modificar los archivos de trabajo. |
+| `does not have a commit checked out` | Revisar repositorios anidados accidentales; moverlos fuera tras confirmar que no contienen trabajo necesario. No borrar `.git` del proyecto. |
+| `should have been a pointer, but wasn't` | Verificar `.gitattributes`, `git lfs fsck --pointers HEAD` y reparar las ramas afectadas de manera coordinada. No acumular stashes para el mismo error. |
+| HTTP 408 / blobs pesados en commits pendientes | No repetir push a ciegas. Ver sección siguiente. |
+| Divergencia o conflicto | No forzar nada; pedir ayuda y conservar el trabajo. |
+| Autenticación | Verificar invitación, permisos y cuenta de GitHub. |
 
-## 9. Validación
+El script detiene eliminaciones de 20 o más archivos, o de al menos 5 que supongan la mitad o más de los archivos de HEAD. Este control es deliberadamente conservador (un renombrado puede contarse como borrado). Si el cambio masivo es intencional, revisarlo y gestionarlo manualmente con el responsable, no desactivar la protección sin comprobarlo. No admite submódulos/repositorios anidados nuevos, rutas especiales no interpretables ni sparse-checkout; esta decisión se ha tomado para el repositorio actual.
 
-Se han realizado pruebas en Windows con Git 2.56.1 y Git LFS 3.8.1: configuración inicial, creación de rama personal, subida de archivos normales y LFS, eliminación de archivos, comprobaciones locales de integridad y actualización mediante un commit nuevo de `main`. También se solicitó la descarga remota del objeto de prueba sin errores.
+### Error de 582 MiB de Arthur: commits ya creados
 
-Queda pendiente validar específicamente una fusión con contenido nuevo no presente en la rama personal, un conflicto intencionado y la aplicación efectiva del ruleset. El sistema no sustituye la revisión humana ni resuelve automáticamente conflictos de código.
+El nuevo sistema detecta blobs normales pesados alcanzables desde HEAD que no están en las referencias remotas de origin. No modifica automáticamente commits anteriores. Añadir LFS en un commit posterior no elimina los blobs del anterior. Ejecutar primero:
+
+```powershell
+git fetch --prune origin
+git status
+git branch -vv
+git log --oneline HEAD --not --remotes=origin
+git lfs migrate info --pointers=ignore
+git lfs migrate info --fixup
+```
+
+Enviar el resultado al responsable. Si se confirma que el problema está exclusivamente en commits no publicados, con el árbol limpio se puede crear una rama local de respaldo y estudiar `git lfs migrate import --fixup` (solo convierte archivos cubiertos por atributos de su commit; otros requieren reglas/patrones adecuados). No ejecutar la migración a ciegas: cambia identificadores de commits. No usar `--everything`, `git push --force` ni borrar la copia de respaldo. Antes de volver a subir, comprobar contenido, historial, punteros y ascendencia remota. Si el problema es de conexión o cuota, una migración no lo solucionará.
+
+## 8. Seguridad y Windows
+
+Los BAT usan `RemoteSigned` solo para el proceso PowerShell, no cambian la política global y no utilizan Bypass. Si Smart App Control bloquea un archivo descargado, inspeccionar su código, analizar con Defender y obtener el conjunto desde el repositorio de confianza o utilizar scripts firmados/aprobados por el administrador. No desactivar Smart App Control, Defender ni una política corporativa para ejecutar estos archivos. La firma de los scripts no está incluida. Si el equipo no admite scripts, se pueden ejecutar manualmente los comandos Git revisados.
+
+El motor nunca elimina locks, no usa `git reset --hard`, `git clean`, `git rm --cached -r .`, push forzado ni reescritura automática de historial. Puede cambiar de rama en Configurar, crear merges/commits y actualizar el índice tras confirmación. Los hooks LFS se instalan localmente sin `--force`. Un fallo tras la preparación puede dejar cambios en el índice o en atributos; revisar `git status`. Los scripts no pueden impedir operaciones manuales fuera de ellos. El ruleset de GitHub debe aplicarse y comprobarse separadamente; no se ha verificado su estado efectivo. No compartir credenciales, tokens ni claves privadas en Git o capturas.
+
+## 9. Validación y despliegue
+
+Esta versión consolida los dos motores y los README anteriores. Se revisaron los archivos proporcionados y la semántica de los comandos Git/LFS; no se ha ejecutado el nuevo motor en Windows/PowerShell/Git LFS ni contra el repositorio privado. No se garantiza su funcionamiento hasta probarlo. Las pruebas de la versión anterior citadas en su README no son pruebas de esta versión. Antes de distribuir, usar un clon o repositorio de prueba y comprobar:
+
+- Instalación de Git/LFS ausentes y configuración de la rama nueva/existente.
+- Actualización limpia desde main y bloqueo por cambios/conflictos.
+- Subida de archivo normal, archivo de prueba de 51 MiB y archivo pequeño `.osrm`; comprobar sus punteros con `git lfs ls-files`.
+- Archivo ignorado, cancelación, borrado masivo, repo anidado y lock.
+- Commit local con blob pesado creado sin LFS en un repositorio de prueba: debe impedir el push antes de crear otro commit.
+- Descarga desde otro clon y prueba de WordPress/OSRM con Docker.
+
+El sistema no despliega la aplicación. El futuro workflow de GitHub Actions puede desplegar cambios aprobados de `main` en el VPS con Docker y utilizar `lfs: true` en el checkout cuando necesite los datos. Mantener el código y la documentación alineados con las ramas acordadas.
+
+Referencias oficiales: [Git para Windows](https://git-scm.com/install/windows), [Git LFS](https://git-lfs.com/), [git-lfs-track](https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-track.adoc), [git-lfs-faq](https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-faq.adoc), [git-lfs-migrate](https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-migrate.adoc), [git-lfs-fsck](https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-fsck.adoc).
