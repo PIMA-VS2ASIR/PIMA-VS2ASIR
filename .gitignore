@@ -40,3 +40,6 @@ Parches/
 TuRutaToledo-actualizacion-*/
 TuRutaToledo-paquete-completo/
 TuRutaToledo-parche-*/
+
+# Copias de seguridad de archivos
+*.bak-*
