@@ -32,3 +32,11 @@ backups/
 # Entornos virtuales de Python
 .venv/
 __pycache__/
+
+# Archivos antiguos y respaldos
+osrm-data-antiguo/
+respaldo-mapa-*/
+Parches/
+TuRutaToledo-actualizacion-*/
+TuRutaToledo-paquete-completo/
+TuRutaToledo-parche-*/
