@@ -1,0 +1,226 @@
+function tr_obtener_datos_aplicacion() {
+
+    return array(
+
+        'lugares' => array(
+        array(
+            'id' => 1,
+            'nombre' => 'Catedral de Toledo',
+            'tipo' => 'turismo',
+            'zona' => 'centro',
+            'precio' => 0,
+            'valoracion' => 4.8,
+            'lat' => 39.8579,
+            'lng' => -4.0232,
+            'descripcion' => 'Uno de los grandes monumentos del casco histórico de Toledo.',
+            'direccion' => 'Plaza del Ayuntamiento, Toledo'
+        ),
+        array(
+            'id' => 2,
+            'nombre' => 'Plaza de Zocodover',
+            'tipo' => 'turismo',
+            'zona' => 'centro',
+            'precio' => 0,
+            'valoracion' => 4.7,
+            'lat' => 39.8589,
+            'lng' => -4.0226,
+            'descripcion' => 'Una plaza emblemática y un buen punto de partida para explorar la ciudad.',
+            'direccion' => 'Plaza de Zocodover, Toledo'
+        ),
+        array(
+            'id' => 3,
+            'nombre' => 'Restaurante Adolfo',
+            'tipo' => 'restaurante',
+            'zona' => 'centro',
+            'precio' => 45,   // REVISAR precio
+            'valoracion' => 4.5,   // REVISAR valoración
+            'lat' => 39.85764,   // VERIFICAR coordenadas
+            'lng' => -4.02447,   // VERIFICAR coordenadas
+            'descripcion' => 'Restaurante clásico toledano de cocina de autor y cocina tradicional con bodega propia.',
+            'direccion' => 'Calle Granada 6, Toledo'
+        ),
+        array(
+            'id' => 4,
+            'nombre' => 'Cervecería La Abadía',
+            'tipo' => 'copas',
+            'zona' => 'centro',
+            'precio' => 15,   // REVISAR precio
+            'valoracion' => 4.3,   // REVISAR valoración
+            'lat' => 39.860000,   // VERIFICAR coordenadas
+            'lng' => -4.022940,   // VERIFICAR coordenadas
+            'descripcion' => 'Taberna con mucho ambiente en la plaza de San Nicolás, muy popular para tomar algo por la tarde-noche.',
+            'direccion' => 'Plaza de San Nicolás 3, Toledo'
+        ),
+        array(
+            'id' => 5,
+            'nombre' => 'Parque de las Tres Culturas',
+            'tipo' => 'naturaleza',
+            'zona' => 'este',
+            'precio' => 0,
+            'valoracion' => 4.3,
+            'lat' => 39.87322,   // VERIFICAR coordenadas
+            'lng' => -4.03108,   // VERIFICAR coordenadas
+            'descripcion' => 'Uno de los parques más amplios de Toledo, con zonas deportivas, auditorio y áreas de paseo.',
+            'direccion' => 'Parque de las Tres Culturas, Toledo'
+        ),
+        array(
+            'id' => 6,
+            'nombre' => 'Cerro del Bú',
+            'tipo' => 'naturaleza',
+            'zona' => 'norte',
+            'precio' => 0,
+            'valoracion' => 4.4,
+            'lat' => 39.85304,   // VERIFICAR coordenadas
+            'lng' => -4.01872,   // VERIFICAR coordenadas
+            'descripcion' => 'Cerro con vistas panorámicas de la ciudad, ideal para rutas a pie.',
+            'direccion' => 'Cerro del Bú, Toledo'
+        ),
+        array(
+            'id' => 7,
+            'nombre' => 'Paseo de San Eugenio',
+            'tipo' => 'naturaleza',
+            'zona' => 'ribera',
+            'precio' => 0,
+            'valoracion' => 4.5,
+            'lat' =>  39.8724758,   // VERIFICAR coordenadas
+            'lng' => -4.0242174,   // VERIFICAR coordenadas
+            'descripcion' => 'Paseo junto al Tajo, tranquilo y con buenas vistas del casco histórico.',
+            'direccion' => 'Paseo de San Eugenio, Toledo'
+        ),
+        array(
+            'id' => 8,
+            'nombre' => 'Restaurante Locum',
+            'tipo' => 'restaurante',
+            'zona' => 'centro',
+            'precio' => 35,   // REVISAR precio
+            'valoracion' => 4.4,   // REVISAR valoración
+            'lat' => 39.8565,   // VERIFICAR coordenadas
+            'lng' => -4.0262,   // VERIFICAR coordenadas
+            'descripcion' => 'Cocina toledana actualizada en pleno casco histórico.',
+            'direccion' => 'Calle Locum 6, Toledo'
+        ),
+        array(
+            'id' => 9,
+            'nombre' => 'Alfileritos 24',
+            'tipo' => 'restaurante',
+            'zona' => 'centro',
+            'precio' => 30,   // REVISAR precio
+            'valoracion' => 4.4,   // REVISAR valoración
+            'lat' => 39.8588,   // VERIFICAR coordenadas
+            'lng' => -4.0252,   // VERIFICAR coordenadas
+            'descripcion' => 'Restaurante de cocina de mercado en una de las calles principales del casco.',
+            'direccion' => 'Calle Alfileritos 24, Toledo'
+        ),
+        array(
+            'id' => 10,
+            'nombre' => 'Bar Ludeña',
+            'tipo' => 'copas',
+            'zona' => 'centro',
+            'precio' => 15,   // REVISAR precio
+            'valoracion' => 4.2,   // REVISAR valoración
+            'lat' => 39.8587,   // VERIFICAR coordenadas
+            'lng' => -4.0262,   // VERIFICAR coordenadas
+            'descripcion' => 'Bar de tapas y cañas con terraza en la plaza de la Magdalena.',
+            'direccion' => 'Plaza de la Magdalena 10, Toledo'
+        ),
+        array(
+            'id' => 11,
+            'nombre' => 'Hotel Cardenal',
+            'tipo' => 'hotel',
+            'zona' => 'centro',
+            'precio' => 90,   // REVISAR precio
+            'valoracion' => 4.4,   // REVISAR valoración
+            'lat' => 39.8628,   // VERIFICAR coordenadas
+            'lng' => -4.0204,   // VERIFICAR coordenadas
+            'descripcion' => 'Hotel histórico junto a la Puerta de Bisagra, con jardines.',
+            'direccion' => 'Paseo de Recaredo 24, Toledo'
+        ),
+        array(
+            'id' => 12,
+            'nombre' => 'Hotel Santa Isabel',
+            'tipo' => 'hotel',
+            'zona' => 'centro',
+            'precio' => 80,   // REVISAR precio
+            'valoracion' => 4.3,   // REVISAR valoración
+            'lat' => 39.8569,   // VERIFICAR coordenadas
+            'lng' => -4.0249,   // VERIFICAR coordenadas
+            'descripcion' => 'Hotel con encanto, a pocos pasos de la Catedral.',
+            'direccion' => 'Calle Santa Isabel 24, Toledo'
+        ),
+        array(
+            'id' => 13,
+            'nombre' => 'Hotel Pintor El Greco',
+            'tipo' => 'hotel',
+            'zona' => 'centro',
+            'precio' => 85,   // REVISAR precio
+            'valoracion' => 4.3,   // REVISAR valoración
+            'lat' => 39.8559,   // VERIFICAR coordenadas
+            'lng' => -4.0280,   // VERIFICAR coordenadas
+            'descripcion' => 'Hotel ubicado en el antiguo barrio judío, junto al Museo del Greco.',
+            'direccion' => 'Calle Alamillos del Tránsito 13, Toledo'
+        ),
+        array(
+            'id' => 14,
+            'nombre' => 'Museo de Santa Cruz',
+            'tipo' => 'museo',
+            'zona' => 'centro',
+            'precio' => 0,   // REVISAR precio
+            'valoracion' => 4.5,   // REVISAR valoración
+            'lat' => 39.8591,   // VERIFICAR coordenadas
+            'lng' => -4.0205,   // VERIFICAR coordenadas
+            'descripcion' => 'Museo de Bellas Artes y arqueología en un edificio renacentista junto a Zocodover.',
+            'direccion' => 'Calle Miguel de Cervantes 3, Toledo'
+        ),
+        array(
+            'id' => 15,
+            'nombre' => 'Museo del Greco',
+            'tipo' => 'museo',
+            'zona' => 'centro',
+            'precio' => 3,   // REVISAR precio
+            'valoracion' => 4.4,   // REVISAR valoración
+            'lat' => 39.8555,   // VERIFICAR coordenadas
+            'lng' => -4.0285,   // VERIFICAR coordenadas
+            'descripcion' => 'Museo dedicado al pintor y a la Toledo de su época, en el barrio judío.',
+            'direccion' => 'Paseo del Tránsito s/n, Toledo'
+        ),
+        array(
+            'id' => 16,
+            'nombre' => 'Alcázar de Toledo (Museo del Ejército)',
+            'tipo' => 'museo',
+            'zona' => 'centro',
+            'precio' => 5,   // REVISAR precio
+            'valoracion' => 4.5,   // REVISAR valoración
+            'lat' => 39.8581,   // VERIFICAR coordenadas
+            'lng' => -4.0206,   // VERIFICAR coordenadas
+            'descripcion' => 'Fortaleza que domina el casco histórico y alberga el Museo del Ejército.',
+            'direccion' => 'Calle Unión 2, Toledo'
+        ),
+        array(
+            'id' => 17,
+            'nombre' => 'Monasterio de San Juan de los Reyes',
+            'tipo' => 'turismo',
+            'zona' => 'centro',
+            'precio' => 3,   // REVISAR precio
+            'valoracion' => 4.6,   // REVISAR valoración
+            'lat' => 39.8577,   // VERIFICAR coordenadas
+            'lng' => -4.0316,   // VERIFICAR coordenadas
+            'descripcion' => 'Monasterio franciscano de estilo gótico isabelino con un claustro espectacular.',
+            'direccion' => 'Calle de los Reyes Católicos 17, Toledo'
+        )
+    ),
+
+        /*
+         * URL base de nuestro proxy.
+         *
+         * Ya no usamos:
+         * http://localhost:8080
+         *
+         * WordPress genera automáticamente la URL correcta.
+         */
+        'osrmUrl' => untrailingslashit(
+            rest_url('toledo-rutas/v1/enrutar/route/v1')
+        )
+    );
+}
+
+

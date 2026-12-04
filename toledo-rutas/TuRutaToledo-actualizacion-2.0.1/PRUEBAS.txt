@@ -1,0 +1,10 @@
+COMPROBACIONES EJECUTADAS
+- php -l: PHP del mapa, catálogo y tres PHP del portal correctos.
+- node --check: JavaScript del mapa y ambos JS del portal correctos.
+- tinycss2: hojas de estilo del mapa sin errores de análisis sintáctico de nivel superior. No certifica el diseño visual.
+- YAML: lectura correcta, cinco servicios. Python: AST correcto.
+- Comparación byte a byte: compose.yaml, app.css, portal 1.0.6 y bloque de proxy OSRM y activación idénticos al original.
+- PHP con funciones WordPress sustituidas por stubs: genera el HTML y los datos de las 64 fichas; identificadores únicos.
+- Chromium con DOM generado por PHP, Leaflet/OSRM y almacenamiento simulados: 64 marcadores, 17 destacados, filtros de precio y puntuación combinados, contador sin listado lateral, restablecer, selectores, modo bicicleta, configuración de colores y grosores, parada, evento de historial, selector de Comunidad, inversión, limpieza y recuperación de ruta con parada. Sin errores JS en esa prueba. No prueba la conexión real de WordPress ni la persistencia física de MariaDB o del navegador.
+
+PENDIENTES: WordPress y OSRM reales, publicación y voto real, inicio de sesión/registro en la instalación del usuario, recuperación de contraseñas, clustering real y aspecto visual en dispositivos, importación Overpass real, PowerShell en Windows. No se afirma que estas pruebas se hayan ejecutado.

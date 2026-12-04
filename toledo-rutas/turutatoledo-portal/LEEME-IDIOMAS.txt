@@ -1,0 +1,7 @@
+TuRutaToledo Portal 1.0.7
+
+Actualizar desde Plugins > Añadir nuevo > Subir plugin. Reemplazar la versión 1.0.6. Compatible con mapa 2.0.3. No modificar Docker, catálogo, CSS del mapa ni base de datos.
+
+Selector superior: Español, English, 简体中文. La preferencia se guarda localmente y el cambio recarga la página. Las rutas guardadas se mantienen; el planificador abierto puede necesitar volver a calcular. Las traducciones son locales, no usan servicios externos. Los nombres oficiales, publicaciones de usuarios, datos importados sin traducción y administración nativa de WordPress permanecen originales.
+
+Pruebas: sintaxis PHP/JS; Chromium con HTML del mapa 2.0.3, Leaflet/OSRM y almacenamiento simulados: tres idiomas, 17 destacados, ficha compacta, nombre del lugar, perfil y lengua de la petición de ruta, guardado en historial. Falta prueba en WordPress y OSRM reales.

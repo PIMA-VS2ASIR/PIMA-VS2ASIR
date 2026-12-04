@@ -337,31 +337,97 @@
     filter: invert(1); /* Invierte los iconos de giro para que sean visibles sobre fondo oscuro */
 }
 
-@media (max-width: 1000px) {
+@media (min-width: 1151px) {
+
     #tr-app {
-        grid-template-columns: 200px minmax(0, 1fr);
+        align-items: stretch !important;
     }
 
+    #tr-app .tr-mapa-contenedor {
+        height: auto !important;
+        min-height: 0 !important;
+        align-self: stretch !important;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #tr-app #tr-mapa {
+        flex: 1 1 auto;
+        width: 100%;
+        height: 100% !important;
+        min-height: 0 !important;
+    }
+}
+
+@media (min-width: 651px) and (max-width: 1150px) {
+
+    #tr-app {
+        grid-template-columns: 200px minmax(0, 1fr);
+        grid-template-rows: auto auto !important;
+        row-gap: 0 !important;
+        align-items: start;
+    }
+
+    /* Filtros: primera columna */
+    #tr-app .tr-filtros {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+    }
+
+    /* Mapa: segunda columna */
+    #tr-app .tr-mapa-contenedor {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    #tr-app #tr-mapa {
+        display: block;
+        width: 100%;
+        height: 350px !important;
+        margin: 0 !important;
+    }
+
+    /* Planificador: ocupa las dos columnas */
     #tr-app .tr-ficha {
-        grid-column: 1 / -1;
+        grid-column: 1 / -1 !important;
+        grid-row: 2 !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 20px 0 0 0 !important;
+        justify-self: stretch;
+        align-self: start;
+        box-sizing: border-box;
     }
 }
 
 @media (max-width: 650px) {
+
     #tr-app {
         grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto !important;
+        row-gap: 0 !important;
     }
 
     #tr-app .tr-mapa-contenedor {
-        grid-row: 1;
+        margin: 15px 0 0 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
     }
 
-    #tr-mapa {
-        height: 430px;
+    #tr-app #tr-mapa {
+        width: 100%;
+        height: 300px !important;
+        margin: 0 !important;
     }
 
     #tr-app .tr-ficha {
-        grid-column: auto;
+        margin: 15px 0 0 0 !important;
     }
 }
 

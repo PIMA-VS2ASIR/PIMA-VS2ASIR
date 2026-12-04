@@ -1,0 +1,43 @@
+TuRutaToledo 2.0.1 — actualización personalizada sobre los archivos entregados el 03/12/2026.
+NO SUBIR ESTE ZIP EXTERIOR A WORDPRESS. Es un paquete de actualización de archivos.
+
+1. Extraer todo y colocar la carpeta TuRutaToledo-actualizacion-2.0.1 junto a compose.yaml (dentro de toledo-rutas).
+2. Abrir PowerShell en toledo-rutas y ejecutar:
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\TuRutaToledo-actualizacion-2.0.1\Instalar-mapa.ps1
+   El script protege los PHP/JS originales mediante SHA256; si han cambiado respecto a la copia aportada, se cancela antes de escribir. Si se detiene, no fuerces la instalación: compara los archivos primero. Guarda los archivos sustituidos y un manifiesto de los nuevos en respaldo-mapa-...
+3. Mantener activos Toledo Rutas y TuRutaToledo Portal 1.0.6. El ZIP del portal adjunto es idéntico al enviado por el usuario. Solo si no está instalada esa versión, actualizar el portal desde Plugins > Añadir nuevo > Subir plugin. No subir el ZIP exterior.
+4. docker compose restart wordpress
+5. En el navegador, Ctrl+F5, abrir Mapas. Mantener enlaces permanentes distintos de Simple (Nombre de la entrada), como antes.
+
+ARCHIVOS:
+- wordpress/toledo-rutas.php y assets/js/app.js: completos, modificados a partir de los últimos archivos recibidos.
+- wordpress/assets/css/app.css y compose.yaml: copias idénticas a los originales, NO se instalan ni sobrescriben.
+- wordpress/assets/css/catalogo.css: estilos adicionales sin cambiar los breakpoints originales.
+- wordpress/datos/catalogo.php, catalogo-base.json: catálogo y validación.
+- herramientas/importar_catalogo.py: importador manual OSM por límite administrativo, conserva el catálogo base.
+- Portal 1.0.6: copia idéntica a la recibida, compatible con el evento nativo de mapa (catalogoVersion 2.0.0 es el identificador de protocolo, no la versión del plugin 2.0.1).
+- revision/catalogo-original.php.txt: copia de los 17 registros antiguos para revisión, fuera del plugin activo.
+- revision/huellas-originales.json: huellas de los archivos enviados.
+
+CAMBIOS:
+Se conserva el CSS, el mapa sin listado lateral, la ruta principal azul y alternativa naranja (cuando OSRM ofrece una), GPS, tres perfiles, proxy y shortcodes. Se conserva el portal sin cambios. Se añade contador, filtros y categorías, unidad de precio, agrupación, información ampliada, paradas (máximo 23), recuperación y evento nativo de historial. Se elimina el uso de resultados sin declarar, que provocaba ReferenceError, y se evita repetir el filtrado al inicializar. Se mantienen los antiguos tramos de 25 euros y valoraciones 1, 2 y 5. Las antiguas zonas genéricas se sustituyen por zonas documentadas.
+
+CATÁLOGO: 64 fichas iniciales, 17 destacadas, 22 categorías con datos, 16 precios conocidos, 0 puntuaciones verificadas. Se conservan 15 de los 17 puntos anteriores con sus IDs originales (se actualizan datos). Locum queda fuera por referencias de cierre y el paseo de San Eugenio por coordenadas/tipo pendientes de contraste. Ambos quedan en el respaldo de revisión. No se han inventado puntuaciones; las valoraciones mínimas superiores a 0 no mostrarán lugares hasta incorporar datos con fuente autorizada. El indicador de popularidad es editorial binario, no una cifra de afluencia. Algunas fichas heredadas se basan en cartografía o referencias documentales; no se ha verificado individualmente su apertura actual, la entrada principal ni el acceso. Puy du Fou: presencia en Toledo documentada pero coordenada de acceso y límite exacto pendientes; no incorporado. No se cubren todavía todos los barrios ni las categorías vacías. Importación real pendiente.
+
+AMPLIACIÓN OPCIONAL: desde la carpeta principal del proyecto, ejecutar:
+   py -3 .\herramientas\importar_catalogo.py
+Si no tienes Python, puedes utilizar Docker:
+   docker run --rm --mount "type=bind,source=$($PWD.Path)\wordpress\datos,target=/datos" --mount "type=bind,source=$($PWD.Path)\herramientas,target=/herramientas,readonly" python:3.12-slim python /herramientas/importar_catalogo.py --datos /datos
+El importador consulta Overpass, genera catalogo-osm.json, catalogo-completo.csv e informe-importacion.json y deja los datos que no conoce como nulos. Requiere Internet. Datos OSM pendientes de contrastar apertura y acceso; no equivale a catálogo comercial certificado. Respeta la atribución ODbL. No se ha podido probar la consulta en directo.
+
+PRUEBAS EN TU DOCKER:
+1. docker compose ps: cinco servicios Up y db Healthy.
+2. Mapas: 64 lugares si no hay importación previa, 17 famosos, no listado, contador y botón restablecer.
+3. Selecciona famosas + zona + hasta 5 euros. Verifica los marcadores y el contador. Una valoración mínima de 4 no devuelve resultados por falta de puntuaciones contrastadas.
+4. Calcula rutas en los tres modos. Añade una parada desde la ficha y vuelve a calcular; comprobar duración, distancia e inversión de puntos. Las rutas alternativas dependen del resultado de OSRM.
+5. Entra en Rutas comunes y recupera una ruta con parada. En Comunidad, inicia sesión y publica una ruta; verifica que no pide aprobación y que otro usuario puede votar.
+6. F12 Consola: window.trtHistoryDiagnostic; version 1.0.6, events y saved deben aumentar y lastError debe ser null tras guardar.
+
+RECUPERACIÓN MANUAL: si necesitas volver a la versión anterior, utiliza la carpeta respaldo-mapa-... creada por el instalador. Copia cada archivo del respaldo a su ruta original. El manifest.json indica los archivos que eran nuevos (added), que puedes retirar tras restaurar los antiguos. No borrar datos, volúmenes o plugins. No ejecutar docker compose down -v.
+
+Comprobaciones del paquete: ver PRUEBAS.txt. No se ha ejecutado WordPress, MariaDB, OSRM ni el instalador PowerShell real en Windows.

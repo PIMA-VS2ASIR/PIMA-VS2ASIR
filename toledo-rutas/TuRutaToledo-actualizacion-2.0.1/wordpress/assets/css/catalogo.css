@@ -1,0 +1,33 @@
+/* Extensión visual: no reemplaza app.css ni el diseño del portal. */
+#tr-app .tr-icono-poi{position:relative;display:grid;place-items:center;width:32px;height:32px;border:2px solid #fff;border-radius:50%;box-sizing:border-box;color:white;font:16px/1 system-ui,sans-serif;box-shadow:0 2px 6px #0007}
+#tr-app .tr-icono-poi b{position:absolute;right:-5px;top:-7px;color:#ffd65a;font-size:17px;text-shadow:0 1px 2px #402a05}
+#tr-app #tr-contador{font-size:.9em;color:#93c5fd}
+#tr-app .tr-catalogo-nota{font-size:12px;line-height:1.45;color:#cbd5e1;margin:8px 0}
+#tr-app .tr-catalogo-nota a,#tr-app #tr-detalle a{color:#93c5fd;overflow-wrap:anywhere}
+#tr-app #tr-restablecer{width:100%;margin-top:8px;cursor:pointer}
+#tr-app #tr-paradas{padding-left:22px;margin:6px 0 12px}
+#tr-app #tr-paradas li{margin:5px 0;overflow-wrap:anywhere}
+#tr-app #tr-paradas button{margin-left:7px;padding:4px 8px;background:#334155;color:#fff;border:1px solid #64748b;border-radius:5px;cursor:pointer}
+#tr-app .tr-pin-parada{background:#d97706;color:white}
+#tr-app #tr-detalle .tr-acciones-lugar{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#tr-app #tr-detalle p{overflow-wrap:anywhere;line-height:1.5}
+#tr-app .marker-cluster div{color:#102239;font-weight:bold}
+#tr-app #tr-contador{font-weight:bold;min-height:1.4em}
+#tr-app #tr-paradas button{width:auto;margin-top:3px}
+#tr-app #tr-detalle .tr-acciones-lugar button{margin-top:0}
+
+/* 2.0.3: ficha compacta y desplegable accesible con desplazamiento propio. */
+#tr-app #tr-detalle h2 { font-size: 18px; line-height: 1.3; margin: 0 0 9px; overflow-wrap: anywhere; }
+#tr-app #tr-detalle .tr-ficha-resumen p { margin: 6px 0; font-size: 13px; }
+#tr-app .tr-ficha-destacado { display: inline-block; margin: 3px 0 3px 6px; color: #fcd34d; font-size: 12px; font-weight: 600; }
+#tr-app #tr-detalle .tr-acciones-lugar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 10px 0; }
+#tr-app #tr-detalle .tr-acciones-lugar button { min-width: 0; padding: 7px 5px; font-size: 12px; line-height: 1.3; overflow-wrap: anywhere; }
+#tr-app #tr-detalle .tr-acciones-lugar button:last-child { grid-column: 1 / -1; }
+#tr-app .tr-ficha-informacion { margin: 10px 0 0; background: #1e293b; border: 1px solid #475569; border-radius: 6px; }
+#tr-app .tr-ficha-informacion summary { cursor: pointer; padding: 9px 10px; font-size: 13px; font-weight: 600; color: #e5e7eb; }
+#tr-app .tr-ficha-informacion summary:hover { background: #334155; border-radius: 6px; }
+#tr-app .tr-ficha-informacion summary:focus-visible, #tr-app .tr-ficha-informacion-cuerpo:focus-visible { outline: 2px solid #38bdf8; outline-offset: -2px; }
+#tr-app .tr-ficha-informacion[open] summary { border-bottom: 1px solid #475569; }
+#tr-app .tr-ficha-informacion-cuerpo { max-height: 180px; overflow-y: auto; overflow-wrap: anywhere; padding: 8px 10px; font-size: 12px; scrollbar-color: #64748b #1e293b; }
+#tr-app #tr-detalle .tr-ficha-informacion-cuerpo p { margin: 0 0 8px; line-height: 1.45; }
+#tr-app .tr-ficha-informacion-cuerpo a { display: block; margin: 5px 0; }
