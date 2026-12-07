@@ -8,4 +8,4 @@ body.trt-shell{margin:0;background:#f7f4ec}.trt{--ink:#16383c;--muted:#526964;--
 /* Selector de idioma accesible en escritorio y móvil. */
 .trt-language{flex:none;display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;color:#fff}.trt-language label{font-weight:650}.trt-language select{max-width:122px;padding:7px 8px;color:#fff;background:#24494d;border:1px solid #90aaa3;border-radius:8px;font-size:13px;cursor:pointer}.trt-language select:focus-visible{outline:2px solid #f4ba74;outline-offset:2px}.trt-language option{background:#16383c;color:#fff}.trt-nav{gap:12px}@media(max-width:1000px){.trt-language label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.trt-language select{max-width:105px}}@media(max-width:420px){.trt-nav{gap:5px}.trt-language select{max-width:94px;font-size:12px;padding:5px 3px}.trt-brand{font-size:15px;gap:4px}.trt-logo{width:28px;height:28px;font-size:17px}.trt-menu-toggle{padding:5px!important;font-size:12px!important}}
 
-/* Prueba de despliegue automatico TuRutaToledo - 07/12/2026 */
+/* Prueba CI/CD completo mediante GitHub Actions, GHCR y systemd - 07/12/2026 */
