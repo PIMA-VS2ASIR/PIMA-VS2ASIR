@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explora Toledo y planifica tus rutas a pie, en bicicleta o en coche.">
+
+    <title>TuRutaToledo | Proyecto ASIR</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #153438;
+            color: #f6f3eb;
+            font-family: system-ui, sans-serif;
+            padding: 24px;
+        }
+
+        main {
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(48px, 10vw, 90px);
+            margin: 20px 0;
+            line-height: 1;
+        }
+
+        h1 span {
+            color: #f4ba74;
+        }
+
+        p {
+            color: #b4d2c4;
+            line-height: 1.7;
+        }
+
+        .boton {
+            display: inline-block;
+            margin: 24px 0;
+            padding: 16px 28px;
+            background: #f4ba74;
+            color: #153438;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 10px;
+        }
+
+        .boton:hover {
+            background: #ffd39e;
+        }
+
+        .boton:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 5px;
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #b4d2c4;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <p>TOLEDO · A TU RITMO</p>
+
+        <h1>TuRuta<span>Toledo</span></h1>
+
+        <h2>La ciudad, a un paso de ti.</h2>
+
+        <p>
+            Descubre Toledo, encuentra lugares interesantes,
+            calcula tus rutas a pie, en bicicleta o en coche
+            y comparte tus recorridos con otros viajeros.
+        </p>
+
+        <a class="boton"
+           href="https://turutatoledo.duckdns.org">
+            Acceder a TuRutaToledo
+        </a>
+
+        <p>
+            Si la aplicación no está disponible,
+            es posible que el servidor esté temporalmente
+            apagado o en mantenimiento.
+        </p>
+    </main>
+
+    <footer>
+        TuRutaToledo · Proyecto ASIR · 2026
+    </footer>
+</body>
+</html>
