@@ -1,0 +1,71 @@
+name: CI Docker - TuRutaToledo
+
+on:
+  push:
+    branches:
+      - ci/turutatoledo
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/pima-vs2asir/turutatoledo
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v6
+        with:
+          lfs: false
+          persist-credentials: false
+
+      - name: Construir imagen Docker
+        run: |
+          docker build \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -t "$IMAGE:$GITHUB_SHA" \
+            -f toledo-rutas/Dockerfile \
+            toledo-rutas
+
+      - name: Comprobar plugins y sintaxis PHP
+        run: |
+          docker run --rm \
+            --entrypoint bash \
+            "$IMAGE:$GITHUB_SHA" \
+            -o pipefail -ec '
+              cd /usr/src/wordpress/wp-content/plugins
+
+              test -f toledo-rutas/toledo-rutas.php
+              test -f turutatoledo-portal/turutatoledo-portal.php
+
+              find toledo-rutas turutatoledo-portal \
+                -type f -name "*.php" -print0 \
+                | xargs -0 -r -n 1 php -l
+            '
+
+      - name: Autenticacion en GitHub Container Registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" \
+            | docker login ghcr.io \
+              -u "$GITHUB_ACTOR" \
+              --password-stdin
+
+      - name: Publicar imagen versionada
+        run: |
+          docker push "$IMAGE:$GITHUB_SHA"
+
+      - name: Mostrar imagen generada
+        run: |
+          echo "Imagen publicada:"
+          echo "$IMAGE:$GITHUB_SHA"
+
+      - name: Cerrar sesion en GHCR
+        if: always()
+        run: docker logout ghcr.io
