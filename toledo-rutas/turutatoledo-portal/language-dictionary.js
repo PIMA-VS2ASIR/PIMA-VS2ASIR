@@ -1,4 +1,9 @@
 window.trtLanguageDictionary = {
+  "Confirmar contraseña": ["Confirm password", "确认密码"],
+  "Las contraseñas no coinciden.": ["Passwords do not match.", "两次输入的密码不一致。"],
+  "Revisa todos los campos del formulario.": ["Check all form fields.", "请检查表单中的所有字段。"],
+  "Tu nombre de usuario será visible en Comunidad cuando publiques rutas.": ["Your username will be visible in Community when you publish routes.", "发布路线时，你的用户名将在社区中显示。"],
+  "¿Ya tienes cuenta? Inicia sesión": ["Already have an account? Sign in", "已有账户？登录"],
   "Bienvenido": [
     "Home",
     "首页"
@@ -299,6 +304,8 @@ window.trtLanguageDictionary = {
     "YOUR ACCOUNT",
     "你的账户"
   ],
+  "Nombre": ["First name", "名字"],
+  "Apellidos": ["Last name", "姓氏"],
   "Nombre de usuario": [
     "Username",
     "用户名"
@@ -335,18 +342,6 @@ window.trtLanguageDictionary = {
     "Email address",
     "电子邮箱"
   ],
-  "DNI español": [
-    "Spanish national ID (DNI)",
-    "西班牙身份证（DNI）"
-  ],
-  "8 números y letra": [
-    "8 digits and a letter",
-    "8 位数字和 1 个字母"
-  ],
-  "El DNI solo se valida por formato y letra; no se guarda ni acredita tu identidad.": [
-    "The DNI format and check letter are validated only; it is not stored and does not verify your identity.",
-    "仅验证 DNI 的格式和校验字母；不会保存，也不用于证明身份。"
-  ],
   "Mínimo 12 caracteres.": [
     "At least 12 characters.",
     "至少 12 个字符。"
@@ -382,10 +377,6 @@ window.trtLanguageDictionary = {
   "Nombre o contraseña incorrectos.": [
     "Incorrect username or password.",
     "用户名或密码错误。"
-  ],
-  "Revisa todos los campos (DNI español válido y contraseña de al menos 12 caracteres).": [
-    "Check all fields (valid Spanish DNI and a password of at least 12 characters).",
-    "请检查所有字段（有效的西班牙 DNI 和至少 12 个字符的密码）。"
   ],
   "No se pudo crear la cuenta. Comprueba los datos o recupera tu contraseña.": [
     "Could not create the account. Check your details or reset your password.",
@@ -426,14 +417,6 @@ window.trtLanguageDictionary = {
   "El correo electrónico no tiene un formato válido.": [
     "Invalid email format.",
     "电子邮箱格式无效。"
-  ],
-  "El teléfono debe tener entre 7 y 20 caracteres permitidos (números, espacios, paréntesis, guiones y un + inicial).": [
-    "Phone must contain 7–20 allowed characters (digits, spaces, parentheses, hyphens and an optional leading +).",
-    "电话号码须包含 7 至 20 个允许的字符（数字、空格、括号、连字符及开头的 +）。"
-  ],
-  "El DNI no es válido. Comprueba los ocho números y la letra de control.": [
-    "Invalid DNI. Check the eight digits and check letter.",
-    "DNI 无效。请检查八位数字和校验字母。"
   ],
   "La contraseña debe tener al menos 12 caracteres y no superar el límite admitido.": [
     "The password must have at least 12 characters and not exceed the allowed limit.",

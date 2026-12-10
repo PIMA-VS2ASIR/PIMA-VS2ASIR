@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TuRutaToledo - Portal
  * Description: Portada, cuentas, historial, comunidad y administración para Toledo Rutas.
- * Version: 1.0.7
+ * Version: 1.0.11
  */
 if (!defined('ABSPATH')) exit;
 
@@ -73,10 +73,10 @@ add_filter('template_include', function ($template) {
 add_action('wp_enqueue_scripts', function () {
     $section = trt_section();
     if (!$section) return;
-    wp_enqueue_script('trt-language-dictionary', plugins_url('language-dictionary.js', __FILE__), array(), '1.0.7', false);
-    wp_enqueue_script('trt-language', plugins_url('language.js', __FILE__), array('trt-language-dictionary'), '1.0.7', false);
-    wp_enqueue_style('trt-portal', plugins_url('portal.css', __FILE__), array(), '1.0.7');
-    wp_enqueue_script('trt-portal', plugins_url('portal.js', __FILE__), array(), '1.0.7', true);
+    wp_enqueue_script('trt-language-dictionary', plugins_url('language-dictionary.js', __FILE__), array(), '1.0.11', false);
+    wp_enqueue_script('trt-language', plugins_url('language.js', __FILE__), array('trt-language-dictionary'), '1.0.11', false);
+    wp_enqueue_style('trt-portal', plugins_url('portal.css', __FILE__), array(), '1.0.11');
+    wp_enqueue_script('trt-portal', plugins_url('portal.js', __FILE__), array(), '1.0.11', true);
     $urls = array(); foreach (trt_sections() as $key=>$spec) { if ($key !== 'admin' || current_user_can('manage_options')) $urls[$key] = trt_url($key); }
     wp_add_inline_script('trt-portal','window.trtConfig = '.wp_json_encode(array('ajax'=>wp_make_link_relative(admin_url('admin-ajax.php')),'nonce'=>wp_create_nonce('trt_history'),'logged'=>is_user_logged_in(),'history'=>is_user_logged_in()?trt_history(get_current_user_id()):array(),'section'=>$section,'urls'=>$urls), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).';','before');
 });
@@ -148,28 +148,29 @@ add_action('admin_post_nopriv_trt_login', function () {
     $u=wp_signon(array('user_login'=>trt_post('username'),'user_password'=>wp_unslash($_POST['password']??''),'remember'=>!empty($_POST['remember'])),is_ssl());
     if (is_wp_error($u)) trt_redirect('login_error','login'); trt_redirect('welcome','bienvenido');
 });
-function trt_valid_dni($dni) { return preg_match('/^[0-9]{8}[A-Z]$/D',$dni) && substr('TRWAGMYFPDXBNJZSQVHLCKE',((int)substr($dni,0,8))%23,1)===substr($dni,-1); }
 // Devuelve el campo que falla, sin publicar los datos introducidos.
-function trt_registration_error($name, $email, $phone, $dni, $pass, $privacy) {
+function trt_registration_error($name, $email, $pass, $confirm, $privacy) {
     if (!validate_username($name) || strlen($name)<3 || strlen($name)>60) return 'invalid_username';
     if (!is_email($email)) return 'invalid_email';
-    if (!preg_match('/^\+?[0-9 ()-]{7,20}$/D',$phone)) return 'invalid_phone';
-    if (!trt_valid_dni($dni)) return 'invalid_dni';
     if (strlen($pass)<12 || strlen($pass)>4096) return 'invalid_password';
+    if ($pass !== $confirm) return 'password_mismatch';
     if (!$privacy) return 'invalid_privacy';
     return '';
 }
 add_action('admin_post_nopriv_trt_register', function () {
     trt_nonce('trt_register'); if (!trt_throttle('register',8)) trt_redirect('limit','registro');
-    $name=trt_post('username'); $email=sanitize_email(wp_unslash($_POST['email']??'')); $phone=trt_post('phone'); $dni=strtoupper(preg_replace('/[\s-]/','',trt_post('dni'))); $pass=wp_unslash($_POST['password']??'');
-    $validation = trt_registration_error($name, $email, $phone, $dni, $pass, !empty($_POST['privacy']));
+    foreach (array('username','email','password','password_confirm') as $field) {
+        if (!isset($_POST[$field]) || !is_string($_POST[$field])) trt_redirect('invalid','registro');
+    }
+    $name=trt_post('username'); $email=sanitize_email(wp_unslash($_POST['email']));
+    $pass=wp_unslash($_POST['password']); $confirm=wp_unslash($_POST['password_confirm']);
+    $validation = trt_registration_error($name, $email, $pass, $confirm, isset($_POST['privacy']) && $_POST['privacy']==='on');
     if ($validation) trt_redirect($validation,'registro');
     $uid=wp_insert_user(array('user_login'=>$name,'display_name'=>$name,'user_email'=>$email,'user_pass'=>$pass,'role'=>'subscriber'));
     if (is_wp_error($uid)) {
         $errors=array('existing_user_login'=>'duplicate_username','existing_user_email'=>'duplicate_email');
         trt_redirect($errors[$uid->get_error_code()]??'register_error','registro');
     }
-    update_user_meta($uid,'trt_phone',$phone); // DNI validado, nunca almacenado.
     trt_redirect('registered','login');
 });
 add_action('admin_post_trt_share', function () {

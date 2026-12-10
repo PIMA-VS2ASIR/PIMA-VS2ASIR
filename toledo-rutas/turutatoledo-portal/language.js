@@ -50,7 +50,12 @@
         if(typeof routing.osrmv1!=='function'||typeof routing.Formatter!=='function')return;
         const factory=routing.osrmv1, Original=routing.Formatter;
         routing.osrmv1=function(options){return factory.call(this,{...options,language});};
-        function Formatter(options){return new Original({...options,language,...(language==='zh-Hans'?{unitNames:{meters:'米',kilometers:'公里',yards:'码',miles:'英里',hours:'小时',minutes:'分钟',seconds:'秒'}}:{})});}
+        // OSRM text instructions accept zh-Hans, but LRM 3.2.12 Formatter does not.
+    // Keep Chinese maneuver text from OSRM and use a supported Formatter locale with Chinese units.
+    function Formatter(options){
+        const formatterLanguage=language==='zh-Hans'?'en':language;
+        return new Original({...options,language:formatterLanguage,...(language==='zh-Hans'?{unitNames:{meters:'米',kilometers:'公里',yards:'码',miles:'英里',hours:'小时',minutes:'分钟',seconds:'秒'}}:{})});
+    }
         Formatter.prototype=Original.prototype;Object.setPrototypeOf(Formatter,Original);routing.Formatter=Formatter;
         routingConfigured=true;
     }

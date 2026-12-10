@@ -31,3 +31,9 @@
 #tr-app .tr-ficha-informacion-cuerpo { max-height: 180px; overflow-y: auto; overflow-wrap: anywhere; padding: 8px 10px; font-size: 12px; scrollbar-color: #64748b #1e293b; }
 #tr-app #tr-detalle .tr-ficha-informacion-cuerpo p { margin: 0 0 8px; line-height: 1.45; }
 #tr-app .tr-ficha-informacion-cuerpo a { display: block; margin: 5px 0; }
+
+/* Ocultar contador y textos inferiores del panel izquierdo */
+#tr-app .tr-filtros #tr-contador,
+#tr-app .tr-filtros .tr-catalogo-nota {
+    display: none !important;
+}
