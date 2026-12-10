@@ -19,7 +19,7 @@ if "%RAMA_ACTUAL%"=="" (
 
 if "%RAMA_ACTUAL%"=="main" (
     color 0E
-    echo [AVISO] Estas en la rama 'main'. Cambia primero a 'equipo/alumno320228-oss'.
+    echo [AVISO] Estas en la rama 'main'. Cambia primero a tu rama de trabajo.
     pause
     exit /b 1
 )
@@ -53,14 +53,18 @@ if %errorlevel% neq 0 (
 echo.
 echo [2/2] Abriendo Pull Request hacia 'main'...
 
+:: Extraemos y limpiamos la URL fuera del bloque IF para evitar variables vacias en Batch
+for /f "tokens=*" %%u in ('git config --get remote.origin.url') do set "REPO_URL=%%u"
+set "REPO_URL=%REPO_URL:.git=%"
+set "REPO_URL=%REPO_URL:git@github.com:=https://github.com%"
+
 where gh >nul 2>nul
 if %errorlevel% equ 0 (
     set /p TITULO_PR="Titulo del Pull Request: "
     set /p CUERPO_PR="Descripcion breve de los cambios: "
     gh pr create --base main --head "%RAMA_ACTUAL%" --title "%TITULO_PR%" --body "%CUERPO_PR%"
 ) else (
-    for /f "tokens=*" %%u in ('git config --get remote.origin.url') do set "REPO_URL=%%u"
-    set "REPO_URL=%REPO_URL:.git=%"
+    echo Abriendo: %REPO_URL%/compare/main...%RAMA_ACTUAL%?expand=1
     start "" "%REPO_URL%/compare/main...%RAMA_ACTUAL%?expand=1"
 )
 
