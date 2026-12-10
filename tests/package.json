@@ -1,0 +1,13 @@
+{
+  "name": "tests",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "cucumber-js --require step_definitions/**/*.js --require support/**/*.js"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "dotenv": "^18.0.10",
+    "mariadb": "^3.5.5",
+    "playwright": "^1.65.2"
+  }
+}
