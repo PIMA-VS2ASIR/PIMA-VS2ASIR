@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Toledo Rutas
  * Description: Aplicación turística interactiva con mapa y establecimientos.
- * Version: 1.2.0
+ * Version: 2.0.3
  * Author: Proyecto ASIR
  */
 
@@ -17,231 +17,40 @@ if (!defined('ABSPATH')) {
  * ==========================================================
  */
 
-function tr_obtener_datos_aplicacion() {
+require_once __DIR__ . '/datos/catalogo.php';
 
-    return array(
+/**
+ * URL base del proxy OSRM.
+ *
+ * Se construye a partir de la opción "home" de WordPress y no de rest_url(),
+ * porque los plugins de traducción modifican rest_url() según el idioma
+ * (prefijos /en/, parámetros ?lang=, etc.) y eso rompe la ruta /driving/...
+ * que añade Leaflet Routing Machine.
+ */
+function tr_url_osrm_limpia() {
 
-        'lugares' => array(
-        array(
-            'id' => 1,
-            'nombre' => 'Catedral de Toledo',
-            'tipo' => 'turismo',
-            'zona' => 'centro',
-            'precio' => 0,
-            'valoracion' => 4.8,
-            'lat' => 39.8579,
-            'lng' => -4.0232,
-            'descripcion' => 'Uno de los grandes monumentos del casco histórico de Toledo.',
-            'direccion' => 'Plaza del Ayuntamiento, Toledo'
-        ),
-        array(
-            'id' => 2,
-            'nombre' => 'Plaza de Zocodover',
-            'tipo' => 'turismo',
-            'zona' => 'centro',
-            'precio' => 0,
-            'valoracion' => 4.7,
-            'lat' => 39.8589,
-            'lng' => -4.0226,
-            'descripcion' => 'Una plaza emblemática y un buen punto de partida para explorar la ciudad.',
-            'direccion' => 'Plaza de Zocodover, Toledo'
-        ),
-        array(
-            'id' => 3,
-            'nombre' => 'Restaurante Adolfo',
-            'tipo' => 'restaurante',
-            'zona' => 'centro',
-            'precio' => 45,   // REVISAR precio
-            'valoracion' => 4.5,   // REVISAR valoración
-            'lat' => 39.85764,   // VERIFICAR coordenadas
-            'lng' => -4.02447,   // VERIFICAR coordenadas
-            'descripcion' => 'Restaurante clásico toledano de cocina de autor y cocina tradicional con bodega propia.',
-            'direccion' => 'Calle Granada 6, Toledo'
-        ),
-        array(
-            'id' => 4,
-            'nombre' => 'Cervecería La Abadía',
-            'tipo' => 'copas',
-            'zona' => 'centro',
-            'precio' => 15,   // REVISAR precio
-            'valoracion' => 4.3,   // REVISAR valoración
-            'lat' => 39.860000,   // VERIFICAR coordenadas
-            'lng' => -4.022940,   // VERIFICAR coordenadas
-            'descripcion' => 'Taberna con mucho ambiente en la plaza de San Nicolás, muy popular para tomar algo por la tarde-noche.',
-            'direccion' => 'Plaza de San Nicolás 3, Toledo'
-        ),
-        array(
-            'id' => 5,
-            'nombre' => 'Parque de las Tres Culturas',
-            'tipo' => 'naturaleza',
-            'zona' => 'este',
-            'precio' => 0,
-            'valoracion' => 4.3,
-            'lat' => 39.87322,   // VERIFICAR coordenadas
-            'lng' => -4.03108,   // VERIFICAR coordenadas
-            'descripcion' => 'Uno de los parques más amplios de Toledo, con zonas deportivas, auditorio y áreas de paseo.',
-            'direccion' => 'Parque de las Tres Culturas, Toledo'
-        ),
-        array(
-            'id' => 6,
-            'nombre' => 'Cerro del Bú',
-            'tipo' => 'naturaleza',
-            'zona' => 'norte',
-            'precio' => 0,
-            'valoracion' => 4.4,
-            'lat' => 39.85304,   // VERIFICAR coordenadas
-            'lng' => -4.01872,   // VERIFICAR coordenadas
-            'descripcion' => 'Cerro con vistas panorámicas de la ciudad, ideal para rutas a pie.',
-            'direccion' => 'Cerro del Bú, Toledo'
-        ),
-        array(
-            'id' => 7,
-            'nombre' => 'Paseo de San Eugenio',
-            'tipo' => 'naturaleza',
-            'zona' => 'ribera',
-            'precio' => 0,
-            'valoracion' => 4.5,
-            'lat' =>  39.8724758,   // VERIFICAR coordenadas
-            'lng' => -4.0242174,   // VERIFICAR coordenadas
-            'descripcion' => 'Paseo junto al Tajo, tranquilo y con buenas vistas del casco histórico.',
-            'direccion' => 'Paseo de San Eugenio, Toledo'
-        ),
-        array(
-            'id' => 8,
-            'nombre' => 'Restaurante Locum',
-            'tipo' => 'restaurante',
-            'zona' => 'centro',
-            'precio' => 35,   // REVISAR precio
-            'valoracion' => 4.4,   // REVISAR valoración
-            'lat' => 39.8565,   // VERIFICAR coordenadas
-            'lng' => -4.0262,   // VERIFICAR coordenadas
-            'descripcion' => 'Cocina toledana actualizada en pleno casco histórico.',
-            'direccion' => 'Calle Locum 6, Toledo'
-        ),
-        array(
-            'id' => 9,
-            'nombre' => 'Alfileritos 24',
-            'tipo' => 'restaurante',
-            'zona' => 'centro',
-            'precio' => 30,   // REVISAR precio
-            'valoracion' => 4.4,   // REVISAR valoración
-            'lat' => 39.8588,   // VERIFICAR coordenadas
-            'lng' => -4.0252,   // VERIFICAR coordenadas
-            'descripcion' => 'Restaurante de cocina de mercado en una de las calles principales del casco.',
-            'direccion' => 'Calle Alfileritos 24, Toledo'
-        ),
-        array(
-            'id' => 10,
-            'nombre' => 'Bar Ludeña',
-            'tipo' => 'copas',
-            'zona' => 'centro',
-            'precio' => 15,   // REVISAR precio
-            'valoracion' => 4.2,   // REVISAR valoración
-            'lat' => 39.8587,   // VERIFICAR coordenadas
-            'lng' => -4.0262,   // VERIFICAR coordenadas
-            'descripcion' => 'Bar de tapas y cañas con terraza en la plaza de la Magdalena.',
-            'direccion' => 'Plaza de la Magdalena 10, Toledo'
-        ),
-        array(
-            'id' => 11,
-            'nombre' => 'Hotel Cardenal',
-            'tipo' => 'hotel',
-            'zona' => 'centro',
-            'precio' => 90,   // REVISAR precio
-            'valoracion' => 4.4,   // REVISAR valoración
-            'lat' => 39.8628,   // VERIFICAR coordenadas
-            'lng' => -4.0204,   // VERIFICAR coordenadas
-            'descripcion' => 'Hotel histórico junto a la Puerta de Bisagra, con jardines.',
-            'direccion' => 'Paseo de Recaredo 24, Toledo'
-        ),
-        array(
-            'id' => 12,
-            'nombre' => 'Hotel Santa Isabel',
-            'tipo' => 'hotel',
-            'zona' => 'centro',
-            'precio' => 80,   // REVISAR precio
-            'valoracion' => 4.3,   // REVISAR valoración
-            'lat' => 39.8569,   // VERIFICAR coordenadas
-            'lng' => -4.0249,   // VERIFICAR coordenadas
-            'descripcion' => 'Hotel con encanto, a pocos pasos de la Catedral.',
-            'direccion' => 'Calle Santa Isabel 24, Toledo'
-        ),
-        array(
-            'id' => 13,
-            'nombre' => 'Hotel Pintor El Greco',
-            'tipo' => 'hotel',
-            'zona' => 'centro',
-            'precio' => 85,   // REVISAR precio
-            'valoracion' => 4.3,   // REVISAR valoración
-            'lat' => 39.8559,   // VERIFICAR coordenadas
-            'lng' => -4.0280,   // VERIFICAR coordenadas
-            'descripcion' => 'Hotel ubicado en el antiguo barrio judío, junto al Museo del Greco.',
-            'direccion' => 'Calle Alamillos del Tránsito 13, Toledo'
-        ),
-        array(
-            'id' => 14,
-            'nombre' => 'Museo de Santa Cruz',
-            'tipo' => 'museo',
-            'zona' => 'centro',
-            'precio' => 0,   // REVISAR precio
-            'valoracion' => 4.5,   // REVISAR valoración
-            'lat' => 39.8591,   // VERIFICAR coordenadas
-            'lng' => -4.0205,   // VERIFICAR coordenadas
-            'descripcion' => 'Museo de Bellas Artes y arqueología en un edificio renacentista junto a Zocodover.',
-            'direccion' => 'Calle Miguel de Cervantes 3, Toledo'
-        ),
-        array(
-            'id' => 15,
-            'nombre' => 'Museo del Greco',
-            'tipo' => 'museo',
-            'zona' => 'centro',
-            'precio' => 3,   // REVISAR precio
-            'valoracion' => 4.4,   // REVISAR valoración
-            'lat' => 39.8555,   // VERIFICAR coordenadas
-            'lng' => -4.0285,   // VERIFICAR coordenadas
-            'descripcion' => 'Museo dedicado al pintor y a la Toledo de su época, en el barrio judío.',
-            'direccion' => 'Paseo del Tránsito s/n, Toledo'
-        ),
-        array(
-            'id' => 16,
-            'nombre' => 'Alcázar de Toledo (Museo del Ejército)',
-            'tipo' => 'museo',
-            'zona' => 'centro',
-            'precio' => 5,   // REVISAR precio
-            'valoracion' => 4.5,   // REVISAR valoración
-            'lat' => 39.8581,   // VERIFICAR coordenadas
-            'lng' => -4.0206,   // VERIFICAR coordenadas
-            'descripcion' => 'Fortaleza que domina el casco histórico y alberga el Museo del Ejército.',
-            'direccion' => 'Calle Unión 2, Toledo'
-        ),
-        array(
-            'id' => 17,
-            'nombre' => 'Monasterio de San Juan de los Reyes',
-            'tipo' => 'turismo',
-            'zona' => 'centro',
-            'precio' => 3,   // REVISAR precio
-            'valoracion' => 4.6,   // REVISAR valoración
-            'lat' => 39.8577,   // VERIFICAR coordenadas
-            'lng' => -4.0316,   // VERIFICAR coordenadas
-            'descripcion' => 'Monasterio franciscano de estilo gótico isabelino con un claustro espectacular.',
-            'direccion' => 'Calle de los Reyes Católicos 17, Toledo'
-        )
-    ),
+    $raiz = untrailingslashit( get_option( 'home' ) );
 
-        /*
-         * URL base de nuestro proxy.
-         *
-         * Ya no usamos:
-         * http://localhost:8080
-         *
-         * WordPress genera automáticamente la URL correcta.
-         */
-        'osrmUrl' => untrailingslashit(
-            rest_url('toledo-rutas/v1/enrutar/route/v1')
-        )
-    );
+    $ruta = 'toledo-rutas/v1/enrutar/route/v1';
+
+    if ( get_option( 'permalink_structure' ) ) {
+
+        // Enlaces "bonitos": /wp-json/toledo-rutas/v1/...
+        return $raiz . '/' . rest_get_url_prefix() . '/' . $ruta;
+    }
+
+    // Enlaces "Plano": index.php?rest_route=/toledo-rutas/v1/...
+    // La ruta de OSRM se añade después con "&" (ver crearRouterOsrm en el JS).
+    return $raiz . '/index.php?rest_route=/' . $ruta;
 }
 
+function tr_obtener_datos_aplicacion() {
+    return array(
+        'lugares' => tr_catalogo_lugares(),
+        'catalogoVersion' => '2.0.0',
+        'osrmUrl' => tr_url_osrm_limpia()
+    );
+}
 
 /**
  * ==========================================================
@@ -327,6 +136,10 @@ function tr_cargar_recursos() {
     );
 
 
+    wp_enqueue_style('tr-cluster', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css', array('tr-leaflet'), '1.5.3');
+    wp_enqueue_style('tr-cluster-default', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css', array('tr-cluster'), '1.5.3');
+    wp_enqueue_script('tr-cluster', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js', array('tr-leaflet'), '1.5.3', true);
+
     /*
      * CSS de nuestra aplicación.
      */
@@ -337,7 +150,7 @@ function tr_cargar_recursos() {
             'tr-leaflet',
             'tr-lrm-css'
         ),
-        '1.2.0'
+        '2.0.3'
     );
 
 
@@ -349,9 +162,10 @@ function tr_cargar_recursos() {
         plugin_dir_url(__FILE__) . 'assets/js/app.js',
         array(
             'tr-leaflet',
-            'tr-lrm-js'
+            'tr-lrm-js',
+            'tr-cluster'
         ),
-        '1.2.0',
+        '2.0.3',
         true
     );
 
@@ -359,6 +173,54 @@ function tr_cargar_recursos() {
     /*
      * Datos PHP que necesita app.js.
      */
+    wp_enqueue_style('tr-catalogo', plugin_dir_url(__FILE__) . 'assets/css/catalogo.css', array('tr-app'), '2.0.3');
+    wp_add_inline_style('tr-app', <<<'TR_CSS'
+.tr-mapa-contenedor { position: relative; }
+.tr-buscador { position: absolute; top: 10px; left: 58px; width: min(240px, calc(100% - 150px)); z-index: 1001; }
+.tr-buscar-input { width: 100%; box-sizing: border-box; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.25); font-size: 13px; background: #fff; }
+.tr-buscar-lista { list-style: none; margin: 4px 0 0; padding: 3px 0; background: #fff; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,.25); max-height: 220px; overflow-y: auto; font-size: 13px; }
+.tr-buscar-item { display: flex; flex-direction: column; padding: 5px 10px; cursor: pointer; }
+.tr-buscar-item strong { font-size: 13px; }
+.tr-buscar-item small { color: #64748b; font-size: 11px; }
+.tr-buscar-item[aria-selected="true"], .tr-buscar-item:hover { background: #f1f5f9; }
+.tr-buscar-vacio { padding: 6px 10px; color: #64748b; font-size: 12px; }
+.tr-popup-btns { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tr-popup-btns button { font-size: 11px; padding: 2px 7px; line-height: 1.3; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; cursor: pointer; }
+.tr-buscar-lista[hidden] { display: none; }
+.tr-buscar-item { display: flex; flex-direction: column; padding: 8px 14px; cursor: pointer; }
+.tr-buscar-item small { color: #64748b; }
+.tr-buscar-item[aria-selected="true"], .tr-buscar-item:hover { background: #f1f5f9; }
+.tr-buscar-vacio { padding: 8px 14px; color: #64748b; }
+.tr-guia-opciones { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.tr-voz-opcion { display: flex; align-items: center; gap: 8px; }
+.tr-voz-opcion input { margin: 0; }
+.tr-ayuda-voz { font-size: 12px; color: #475569; margin: 4px 0 8px; }
+.tr-acciones-ruta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tr-acciones-ruta button { font-size: 12px; padding: 5px 8px; }
+.tr-acciones-ruta button:disabled { opacity: .5; cursor: not-allowed; }
+.tr-nav-estado { margin-top: 8px; padding: 8px 10px; font-size: 13px; border-radius: 8px; background: #eff6ff; color: #1e3a8a; }
+.tr-nav-estado.tr-nav-alerta { background: #fef2f2; color: #991b1b; }
+.tr-nav-banner { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 1001; width: min(440px, calc(100% - 24px)); display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #0f172a; color: #fff; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.35); box-sizing: border-box; }
+.tr-nav-banner[hidden] { display: none; }
+.tr-nav-flecha { font-size: 28px; line-height: 1; min-width: 34px; text-align: center; }
+.tr-nav-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tr-nav-texto strong { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr-nav-texto small { font-size: 12px; color: #cbd5e1; }
+.tr-nav-boton { font-size: 12px; padding: 5px 8px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; cursor: pointer; }
+.tr-nav-boton[hidden] { display: none; }
+.tr-mapa-aviso { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.3); padding: 6px 10px; font-size: 12px; max-width: min(240px, 60vw); }
+.tr-mapa-aviso[hidden] { display: none; }
+.tr-mapa-aviso-fila { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; }
+#tr-app .tr-buscar-input, #tr-app .tr-buscar-input:focus { color: #000; -webkit-text-fill-color: #000; background: #fff; }
+#tr-app .tr-buscar-input::placeholder { color: #374151; opacity: 1; }
+#tr-app .tr-buscar-lista { background: #fff; color: #000; }
+#tr-app .tr-buscar-item, #tr-app .tr-buscar-item strong { color: #000; }
+#tr-app .tr-buscar-item small { color: #1f2937; }
+#tr-app .tr-buscar-item[aria-selected="true"], #tr-app .tr-buscar-item:hover { background: #e2e8f0; color: #000; }
+#tr-app .tr-buscar-vacio { color: #1f2937; }
+TR_CSS
+    );
+
     $datos = tr_obtener_datos_aplicacion();
 
 
@@ -371,7 +233,7 @@ function tr_cargar_recursos() {
      */
     wp_add_inline_script(
         'tr-app',
-        'var trDatos = ' . wp_json_encode($datos) . ';',
+        'var trDatos = ' . wp_json_encode($datos, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ';',
         'before'
     );
 }
@@ -414,35 +276,7 @@ function tr_mostrar_aplicacion() {
             </label>
 
             <select id="tr-tipo">
-
-                <option value="todos">
-                    Todos los lugares
-                </option>
-
-                <option value="turismo">
-                    Rutas turísticas
-                </option>
-
-                <option value="naturaleza">
-                    Parques y paseos
-                </option>
-
-                <option value="restaurante">
-                    Restaurantes
-                </option>
-
-                <option value="hotel">
-                    Hoteles
-                </option>
-
-                <option value="museo">
-                    Museos
-                </option>
-
-                <option value="copas">
-                    Bares de copas
-                </option>
-
+                <?php foreach (tr_catalogo_tipos() as $clave => $etiqueta): ?><option value="<?php echo esc_attr($clave); ?>"><?php echo esc_html($etiqueta); ?></option><?php endforeach; ?>
             </select>
 
 
@@ -451,27 +285,7 @@ function tr_mostrar_aplicacion() {
             </label>
 
             <select id="tr-zona">
-
-                <option value="todas">
-                    Todas las zonas
-                </option>
-
-                <option value="centro">
-                    Casco histórico
-                </option>
-
-                <option value="este">
-                    Zona este
-                </option>
-
-                <option value="norte">
-                    Zona norte
-                </option>
-
-                <option value="ribera">
-                    Ribera del Tajo
-                </option>
-
+                <?php foreach (tr_catalogo_zonas() as $clave => $etiqueta): ?><option value="<?php echo esc_attr($clave); ?>"><?php echo esc_html($etiqueta); ?></option><?php endforeach; ?>
             </select>
 
 
@@ -480,31 +294,7 @@ function tr_mostrar_aplicacion() {
             </label>
 
             <select id="tr-precio">
-
-                <option value="todos">
-                    Cualquier precio
-                </option>
-
-                <option value="0">
-                    Gratis
-                </option>
-
-                <option value="15">
-                    Hasta 15 €
-                </option>
-
-                <option value="25">
-                    Hasta 25 €
-                </option>
-
-                <option value="50">
-                    Hasta 50 €
-                </option>
-
-                <option value="100">
-                    Hasta 100 €
-                </option>
-
+                <option value="todos">Cualquier precio</option><option value="0">Gratuitos</option><option value="5">Hasta 5 €</option><option value="10">Hasta 10 €</option><option value="15">Hasta 15 €</option><option value="20">Hasta 20 €</option><option value="25">Hasta 25 €</option><option value="30">Hasta 30 €</option><option value="50">Hasta 50 €</option><option value="100">Hasta 100 €</option>
             </select>
 
 
@@ -513,20 +303,8 @@ function tr_mostrar_aplicacion() {
             </label>
 
             <select id="tr-valoracion">
-
-                <option value="0">
-                    Cualquiera
-                </option>
-
-                <option value="4">
-                    4 estrellas
-                </option>
-
-                <option value="4.5">
-                    4,5 estrellas
-                </option>
-
-            </select>
+                <option value="0">Cualquiera</option><option value="1">1 estrella o más</option><option value="2">2 estrellas o más</option><option value="3">3 estrellas o más</option><option value="3.5">3,5 estrellas o más</option><option value="4">4 estrellas o más</option><option value="4.5">4,5 estrellas o más</option><option value="4.8">4,8 estrellas o más</option>
+            <option value="5">5 estrellas</option></select>
 
 
             <button
@@ -536,15 +314,10 @@ function tr_mostrar_aplicacion() {
                 Aplicar filtros
 
             </button>
-
-
-            <h3>
-                Lugares encontrados
-            </h3>
-
-
-            <div id="tr-resultados"></div>
-
+            <button type="button" id="tr-restablecer" class="tr-btn-secundario">Restablecer filtros</button>
+            <p id="tr-contador" aria-live="polite"></p>
+            <p class="tr-catalogo-nota">Consulta la unidad de cada precio en su ficha. Los precios desconocidos no cumplen filtros numéricos.</p>
+            <p class="tr-catalogo-nota">Datos: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors (ODbL)</a> y fuentes de cada ficha.</p>
         </aside>
 
 
@@ -553,6 +326,33 @@ function tr_mostrar_aplicacion() {
         =================================================== -->
 
         <section class="tr-mapa-contenedor">
+
+            <div id="tr-nav-banner" class="tr-nav-banner" hidden>
+                <span id="tr-nav-flecha" class="tr-nav-flecha" aria-hidden="true">⬆</span>
+                <div class="tr-nav-texto">
+                    <strong id="tr-nav-instruccion" aria-live="polite">Sigue la ruta</strong>
+                    <small id="tr-nav-resumen"></small>
+                </div>
+                <button type="button" id="tr-nav-recentrar" class="tr-nav-boton" hidden>Recentrar</button>
+                <button type="button" id="tr-nav-ruta" class="tr-nav-boton">Ver ruta</button>
+            </div>
+
+            <div class="tr-buscador" role="search">
+                <input
+                    type="search"
+                    id="tr-buscar"
+                    class="tr-buscar-input"
+                    placeholder="Buscar lugares en Toledo…"
+                    data-i18n-ph="busqueda_placeholder"
+                    autocomplete="off"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="tr-buscar-lista"
+                    aria-label="Buscar puntos de interés">
+                <ul id="tr-buscar-lista" class="tr-buscar-lista" role="listbox" hidden></ul>
+            </div>
+
 
             <div
                 id="tr-mapa"
@@ -684,6 +484,7 @@ function tr_mostrar_aplicacion() {
                 </div>
 
 
+                <div class="tr-grupo-campo"><h3>Paradas de mi ruta</h3><ol id="tr-paradas"></ol><p class="tr-catalogo-nota">Añade paradas desde la ficha de un lugar (máximo 23).</p></div>
                 <!-- BOTONES -->
 
                 <div class="tr-acciones-ruta">
@@ -718,6 +519,8 @@ function tr_mostrar_aplicacion() {
                     class="tr-ruta-info"
                     style="display: none;">
                 </div>
+
+                <div id="tr-nav-estado" class="tr-nav-estado" role="status" aria-live="polite" style="display: none;"></div>
 
             </div>
 
@@ -822,9 +625,32 @@ function tr_callback_proxy_osrm($request) {
      * -4.0232,39.8579;-4.0226,39.8589
      */
 
-    $coordenadas = sanitize_text_field(
-        $request->get_param('coordenadas')
-    );
+    /*
+     * Con enlaces "Plano" de WordPress la URL llega como
+     * ?rest_route=.../coords?overview=false&...
+     * y la parte "?overview=..." queda pegada al último par de coordenadas.
+     */
+    $coordenadas_crudas = (string) $request->get_param('coordenadas');
+    $partes_coordenadas = explode('?', $coordenadas_crudas, 2);
+
+    $coordenadas = sanitize_text_field($partes_coordenadas[0]);
+
+    $consulta_pegada = array();
+    if (isset($partes_coordenadas[1])) {
+        parse_str($partes_coordenadas[1], $consulta_pegada);
+    }
+
+    // Valor de un parámetro OSRM: petición REST, luego consulta pegada, luego valor por defecto
+    $parametro = function ($nombre, $defecto) use ($request, $consulta_pegada) {
+
+        $valor = $request->get_param($nombre);
+
+        if ($valor === null || $valor === '') {
+            $valor = isset($consulta_pegada[$nombre]) ? $consulta_pegada[$nombre] : '';
+        }
+
+        return $valor !== '' ? sanitize_text_field((string) $valor) : $defecto;
+    };
 
 
     /**
@@ -970,21 +796,10 @@ function tr_callback_proxy_osrm($request) {
 
     $parametros = array(
 
-        'alternatives' =>
-            $request->get_param('alternatives')
-                ?: 'false',
-
-        'steps' =>
-            $request->get_param('steps')
-                ?: 'true',
-
-        'geometries' =>
-            $request->get_param('geometries')
-                ?: 'polyline',
-
-        'overview' =>
-            $request->get_param('overview')
-                ?: 'full'
+        'alternatives' => $parametro('alternatives', 'false'),
+        'steps'        => $parametro('steps', 'true'),
+        'geometries'   => $parametro('geometries', 'polyline'),
+        'overview'     => $parametro('overview', 'full')
 
     );
 
