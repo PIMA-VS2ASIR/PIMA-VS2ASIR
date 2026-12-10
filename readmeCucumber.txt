@@ -72,6 +72,12 @@ Traduce cada sentencia Gherkin a acciones reales del DOM sobre las vistas de por
 1. Levantar la infraestructura Docker desde la carpeta toledo-rutas/:powershell
 docker compose up -d --remove-orphans
 (Verificar que toledo-rutas-db esté en estado Healthy y toledo-rutas-wordpress y los contenedores OSRM estén iniciados).
-2. Ejecutar la batería de pruebas desde la carpeta tests/:powershell
+2. Nota importante para compañeros de equipo
+Cuando el resto del equipo descargue los cambios (Actualizar-Proyecto.bat o git pull), solo tendrán que entrar una única vez a la carpeta tests y ejecutar:
+(En powershell)
+npm install
+npx playwright install chromium
+
+3. Ejecutar la batería de pruebas desde la carpeta tests/:powershell
 cd tests
 npm test
