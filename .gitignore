@@ -14,10 +14,11 @@
 Thumbs.db
 Desktop.ini
 
-# Archivos temporales
+# Archivos temporales y respaldos
 *.tmp
 *.log
 *.bak
+*.bak-*
 *.swp
 
 # Dependencias
@@ -26,8 +27,14 @@ node_modules/
 # Configuraciones locales de editores
 .idea/
 
-# Copias de seguridad
+# Copias de seguridad, parches y paquetes antiguos de RUTOLETUM
 backups/
+osrm-data-antiguo/
+respaldo-mapa-*/
+Parches/
+TuRutaToledo-actualizacion-*/
+TuRutaToledo-paquete-completo/
+TuRutaToledo-parche-*/
 
 # Entornos virtuales de Python
 .venv/

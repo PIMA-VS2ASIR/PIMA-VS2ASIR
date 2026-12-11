@@ -1,0 +1,2 @@
+<?php if (!defined('ABSPATH')) exit; ?><!doctype html>
+<html <?php language_attributes(); ?>><head><meta charset="<?php bloginfo('charset'); ?>"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?php echo esc_html(get_the_title(get_queried_object_id())); ?> · TuRutaToledo</title><?php wp_head(); ?></head><body <?php body_class('trt-shell'); ?>><?php wp_body_open(); echo do_shortcode('[turutatoledo_portal]'); wp_footer(); ?></body></html>
