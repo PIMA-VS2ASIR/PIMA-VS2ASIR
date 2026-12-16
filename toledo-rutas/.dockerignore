@@ -1,0 +1,21 @@
+# Excluir todo por defecto
+**
+
+# Incluir exclusivamente los plugins y Dockerfile
+!Dockerfile
+!wordpress/
+!wordpress/**
+!turutatoledo-portal/
+!turutatoledo-portal/**
+
+# Excluir archivos sensibles y copias temporales
+**/.env
+**/.env.*
+**/.git
+**/*.bak
+**/*.bak*
+**/*.log
+**/*.zip
+**/*.sql
+**/*.sql.gz
+**/*.tar.gz

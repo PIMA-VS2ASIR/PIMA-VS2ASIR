@@ -32,3 +32,6 @@ backups/
 # Entornos virtuales de Python
 .venv/
 __pycache__/
+
+#Librerias Cucumber
+tests/node_modules/

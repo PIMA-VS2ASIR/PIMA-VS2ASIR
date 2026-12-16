@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Toledo Rutas
  * Description: Aplicación turística interactiva con mapa y establecimientos.
- * Version: 1.2.0
+ * Version: 2.0.3
  * Author: Proyecto ASIR
  */
 
@@ -17,231 +17,15 @@ if (!defined('ABSPATH')) {
  * ==========================================================
  */
 
+require_once __DIR__ . '/datos/catalogo.php';
+
 function tr_obtener_datos_aplicacion() {
-
     return array(
-
-        'lugares' => array(
-        array(
-            'id' => 1,
-            'nombre' => 'Catedral de Toledo',
-            'tipo' => 'turismo',
-            'zona' => 'centro',
-            'precio' => 0,
-            'valoracion' => 4.8,
-            'lat' => 39.8579,
-            'lng' => -4.0232,
-            'descripcion' => 'Uno de los grandes monumentos del casco histórico de Toledo.',
-            'direccion' => 'Plaza del Ayuntamiento, Toledo'
-        ),
-        array(
-            'id' => 2,
-            'nombre' => 'Plaza de Zocodover',
-            'tipo' => 'turismo',
-            'zona' => 'centro',
-            'precio' => 0,
-            'valoracion' => 4.7,
-            'lat' => 39.8589,
-            'lng' => -4.0226,
-            'descripcion' => 'Una plaza emblemática y un buen punto de partida para explorar la ciudad.',
-            'direccion' => 'Plaza de Zocodover, Toledo'
-        ),
-        array(
-            'id' => 3,
-            'nombre' => 'Restaurante Adolfo',
-            'tipo' => 'restaurante',
-            'zona' => 'centro',
-            'precio' => 45,   // REVISAR precio
-            'valoracion' => 4.5,   // REVISAR valoración
-            'lat' => 39.85764,   // VERIFICAR coordenadas
-            'lng' => -4.02447,   // VERIFICAR coordenadas
-            'descripcion' => 'Restaurante clásico toledano de cocina de autor y cocina tradicional con bodega propia.',
-            'direccion' => 'Calle Granada 6, Toledo'
-        ),
-        array(
-            'id' => 4,
-            'nombre' => 'Cervecería La Abadía',
-            'tipo' => 'copas',
-            'zona' => 'centro',
-            'precio' => 15,   // REVISAR precio
-            'valoracion' => 4.3,   // REVISAR valoración
-            'lat' => 39.860000,   // VERIFICAR coordenadas
-            'lng' => -4.022940,   // VERIFICAR coordenadas
-            'descripcion' => 'Taberna con mucho ambiente en la plaza de San Nicolás, muy popular para tomar algo por la tarde-noche.',
-            'direccion' => 'Plaza de San Nicolás 3, Toledo'
-        ),
-        array(
-            'id' => 5,
-            'nombre' => 'Parque de las Tres Culturas',
-            'tipo' => 'naturaleza',
-            'zona' => 'este',
-            'precio' => 0,
-            'valoracion' => 4.3,
-            'lat' => 39.87322,   // VERIFICAR coordenadas
-            'lng' => -4.03108,   // VERIFICAR coordenadas
-            'descripcion' => 'Uno de los parques más amplios de Toledo, con zonas deportivas, auditorio y áreas de paseo.',
-            'direccion' => 'Parque de las Tres Culturas, Toledo'
-        ),
-        array(
-            'id' => 6,
-            'nombre' => 'Cerro del Bú',
-            'tipo' => 'naturaleza',
-            'zona' => 'norte',
-            'precio' => 0,
-            'valoracion' => 4.4,
-            'lat' => 39.85304,   // VERIFICAR coordenadas
-            'lng' => -4.01872,   // VERIFICAR coordenadas
-            'descripcion' => 'Cerro con vistas panorámicas de la ciudad, ideal para rutas a pie.',
-            'direccion' => 'Cerro del Bú, Toledo'
-        ),
-        array(
-            'id' => 7,
-            'nombre' => 'Paseo de San Eugenio',
-            'tipo' => 'naturaleza',
-            'zona' => 'ribera',
-            'precio' => 0,
-            'valoracion' => 4.5,
-            'lat' =>  39.8724758,   // VERIFICAR coordenadas
-            'lng' => -4.0242174,   // VERIFICAR coordenadas
-            'descripcion' => 'Paseo junto al Tajo, tranquilo y con buenas vistas del casco histórico.',
-            'direccion' => 'Paseo de San Eugenio, Toledo'
-        ),
-        array(
-            'id' => 8,
-            'nombre' => 'Restaurante Locum',
-            'tipo' => 'restaurante',
-            'zona' => 'centro',
-            'precio' => 35,   // REVISAR precio
-            'valoracion' => 4.4,   // REVISAR valoración
-            'lat' => 39.8565,   // VERIFICAR coordenadas
-            'lng' => -4.0262,   // VERIFICAR coordenadas
-            'descripcion' => 'Cocina toledana actualizada en pleno casco histórico.',
-            'direccion' => 'Calle Locum 6, Toledo'
-        ),
-        array(
-            'id' => 9,
-            'nombre' => 'Alfileritos 24',
-            'tipo' => 'restaurante',
-            'zona' => 'centro',
-            'precio' => 30,   // REVISAR precio
-            'valoracion' => 4.4,   // REVISAR valoración
-            'lat' => 39.8588,   // VERIFICAR coordenadas
-            'lng' => -4.0252,   // VERIFICAR coordenadas
-            'descripcion' => 'Restaurante de cocina de mercado en una de las calles principales del casco.',
-            'direccion' => 'Calle Alfileritos 24, Toledo'
-        ),
-        array(
-            'id' => 10,
-            'nombre' => 'Bar Ludeña',
-            'tipo' => 'copas',
-            'zona' => 'centro',
-            'precio' => 15,   // REVISAR precio
-            'valoracion' => 4.2,   // REVISAR valoración
-            'lat' => 39.8587,   // VERIFICAR coordenadas
-            'lng' => -4.0262,   // VERIFICAR coordenadas
-            'descripcion' => 'Bar de tapas y cañas con terraza en la plaza de la Magdalena.',
-            'direccion' => 'Plaza de la Magdalena 10, Toledo'
-        ),
-        array(
-            'id' => 11,
-            'nombre' => 'Hotel Cardenal',
-            'tipo' => 'hotel',
-            'zona' => 'centro',
-            'precio' => 90,   // REVISAR precio
-            'valoracion' => 4.4,   // REVISAR valoración
-            'lat' => 39.8628,   // VERIFICAR coordenadas
-            'lng' => -4.0204,   // VERIFICAR coordenadas
-            'descripcion' => 'Hotel histórico junto a la Puerta de Bisagra, con jardines.',
-            'direccion' => 'Paseo de Recaredo 24, Toledo'
-        ),
-        array(
-            'id' => 12,
-            'nombre' => 'Hotel Santa Isabel',
-            'tipo' => 'hotel',
-            'zona' => 'centro',
-            'precio' => 80,   // REVISAR precio
-            'valoracion' => 4.3,   // REVISAR valoración
-            'lat' => 39.8569,   // VERIFICAR coordenadas
-            'lng' => -4.0249,   // VERIFICAR coordenadas
-            'descripcion' => 'Hotel con encanto, a pocos pasos de la Catedral.',
-            'direccion' => 'Calle Santa Isabel 24, Toledo'
-        ),
-        array(
-            'id' => 13,
-            'nombre' => 'Hotel Pintor El Greco',
-            'tipo' => 'hotel',
-            'zona' => 'centro',
-            'precio' => 85,   // REVISAR precio
-            'valoracion' => 4.3,   // REVISAR valoración
-            'lat' => 39.8559,   // VERIFICAR coordenadas
-            'lng' => -4.0280,   // VERIFICAR coordenadas
-            'descripcion' => 'Hotel ubicado en el antiguo barrio judío, junto al Museo del Greco.',
-            'direccion' => 'Calle Alamillos del Tránsito 13, Toledo'
-        ),
-        array(
-            'id' => 14,
-            'nombre' => 'Museo de Santa Cruz',
-            'tipo' => 'museo',
-            'zona' => 'centro',
-            'precio' => 0,   // REVISAR precio
-            'valoracion' => 4.5,   // REVISAR valoración
-            'lat' => 39.8591,   // VERIFICAR coordenadas
-            'lng' => -4.0205,   // VERIFICAR coordenadas
-            'descripcion' => 'Museo de Bellas Artes y arqueología en un edificio renacentista junto a Zocodover.',
-            'direccion' => 'Calle Miguel de Cervantes 3, Toledo'
-        ),
-        array(
-            'id' => 15,
-            'nombre' => 'Museo del Greco',
-            'tipo' => 'museo',
-            'zona' => 'centro',
-            'precio' => 3,   // REVISAR precio
-            'valoracion' => 4.4,   // REVISAR valoración
-            'lat' => 39.8555,   // VERIFICAR coordenadas
-            'lng' => -4.0285,   // VERIFICAR coordenadas
-            'descripcion' => 'Museo dedicado al pintor y a la Toledo de su época, en el barrio judío.',
-            'direccion' => 'Paseo del Tránsito s/n, Toledo'
-        ),
-        array(
-            'id' => 16,
-            'nombre' => 'Alcázar de Toledo (Museo del Ejército)',
-            'tipo' => 'museo',
-            'zona' => 'centro',
-            'precio' => 5,   // REVISAR precio
-            'valoracion' => 4.5,   // REVISAR valoración
-            'lat' => 39.8581,   // VERIFICAR coordenadas
-            'lng' => -4.0206,   // VERIFICAR coordenadas
-            'descripcion' => 'Fortaleza que domina el casco histórico y alberga el Museo del Ejército.',
-            'direccion' => 'Calle Unión 2, Toledo'
-        ),
-        array(
-            'id' => 17,
-            'nombre' => 'Monasterio de San Juan de los Reyes',
-            'tipo' => 'turismo',
-            'zona' => 'centro',
-            'precio' => 3,   // REVISAR precio
-            'valoracion' => 4.6,   // REVISAR valoración
-            'lat' => 39.8577,   // VERIFICAR coordenadas
-            'lng' => -4.0316,   // VERIFICAR coordenadas
-            'descripcion' => 'Monasterio franciscano de estilo gótico isabelino con un claustro espectacular.',
-            'direccion' => 'Calle de los Reyes Católicos 17, Toledo'
-        )
-    ),
-
-        /*
-         * URL base de nuestro proxy.
-         *
-         * Ya no usamos:
-         * http://localhost:8080
-         *
-         * WordPress genera automáticamente la URL correcta.
-         */
-        'osrmUrl' => untrailingslashit(
-            rest_url('toledo-rutas/v1/enrutar/route/v1')
-        )
+        'lugares' => tr_catalogo_lugares(),
+        'catalogoVersion' => '2.0.0',
+        'osrmUrl' => untrailingslashit(rest_url('toledo-rutas/v1/enrutar/route/v1'))
     );
 }
-
 
 /**
  * ==========================================================
@@ -327,6 +111,10 @@ function tr_cargar_recursos() {
     );
 
 
+    wp_enqueue_style('tr-cluster', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css', array('tr-leaflet'), '1.5.3');
+    wp_enqueue_style('tr-cluster-default', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css', array('tr-cluster'), '1.5.3');
+    wp_enqueue_script('tr-cluster', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js', array('tr-leaflet'), '1.5.3', true);
+
     /*
      * CSS de nuestra aplicación.
      */
@@ -337,7 +125,7 @@ function tr_cargar_recursos() {
             'tr-leaflet',
             'tr-lrm-css'
         ),
-        '1.2.0'
+        '2.0.3'
     );
 
 
@@ -349,9 +137,10 @@ function tr_cargar_recursos() {
         plugin_dir_url(__FILE__) . 'assets/js/app.js',
         array(
             'tr-leaflet',
-            'tr-lrm-js'
+            'tr-lrm-js',
+            'tr-cluster'
         ),
-        '1.2.0',
+        '2.0.3',
         true
     );
 
@@ -359,6 +148,7 @@ function tr_cargar_recursos() {
     /*
      * Datos PHP que necesita app.js.
      */
+    wp_enqueue_style('tr-catalogo', plugin_dir_url(__FILE__) . 'assets/css/catalogo.css', array('tr-app'), '2.0.3');
     $datos = tr_obtener_datos_aplicacion();
 
 
@@ -371,7 +161,7 @@ function tr_cargar_recursos() {
      */
     wp_add_inline_script(
         'tr-app',
-        'var trDatos = ' . wp_json_encode($datos) . ';',
+        'var trDatos = ' . wp_json_encode($datos, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ';',
         'before'
     );
 }
@@ -414,35 +204,7 @@ function tr_mostrar_aplicacion() {
             </label>
 
             <select id="tr-tipo">
-
-                <option value="todos">
-                    Todos los lugares
-                </option>
-
-                <option value="turismo">
-                    Rutas turísticas
-                </option>
-
-                <option value="naturaleza">
-                    Parques y paseos
-                </option>
-
-                <option value="restaurante">
-                    Restaurantes
-                </option>
-
-                <option value="hotel">
-                    Hoteles
-                </option>
-
-                <option value="museo">
-                    Museos
-                </option>
-
-                <option value="copas">
-                    Bares de copas
-                </option>
-
+                <?php foreach (tr_catalogo_tipos() as $clave => $etiqueta): ?><option value="<?php echo esc_attr($clave); ?>"><?php echo esc_html($etiqueta); ?></option><?php endforeach; ?>
             </select>
 
 
@@ -451,27 +213,7 @@ function tr_mostrar_aplicacion() {
             </label>
 
             <select id="tr-zona">
-
-                <option value="todas">
-                    Todas las zonas
-                </option>
-
-                <option value="centro">
-                    Casco histórico
-                </option>
-
-                <option value="este">
-                    Zona este
-                </option>
-
-                <option value="norte">
-                    Zona norte
-                </option>
-
-                <option value="ribera">
-                    Ribera del Tajo
-                </option>
-
+                <?php foreach (tr_catalogo_zonas() as $clave => $etiqueta): ?><option value="<?php echo esc_attr($clave); ?>"><?php echo esc_html($etiqueta); ?></option><?php endforeach; ?>
             </select>
 
 
@@ -480,31 +222,7 @@ function tr_mostrar_aplicacion() {
             </label>
 
             <select id="tr-precio">
-
-                <option value="todos">
-                    Cualquier precio
-                </option>
-
-                <option value="0">
-                    Gratis
-                </option>
-
-                <option value="15">
-                    Hasta 15 €
-                </option>
-
-                <option value="25">
-                    Hasta 25 €
-                </option>
-
-                <option value="50">
-                    Hasta 50 €
-                </option>
-
-                <option value="100">
-                    Hasta 100 €
-                </option>
-
+                <option value="todos">Cualquier precio</option><option value="0">Gratuitos</option><option value="5">Hasta 5 €</option><option value="10">Hasta 10 €</option><option value="15">Hasta 15 €</option><option value="20">Hasta 20 €</option><option value="25">Hasta 25 €</option><option value="30">Hasta 30 €</option><option value="50">Hasta 50 €</option><option value="100">Hasta 100 €</option>
             </select>
 
 
@@ -513,20 +231,8 @@ function tr_mostrar_aplicacion() {
             </label>
 
             <select id="tr-valoracion">
-
-                <option value="0">
-                    Cualquiera
-                </option>
-
-                <option value="4">
-                    4 estrellas
-                </option>
-
-                <option value="4.5">
-                    4,5 estrellas
-                </option>
-
-            </select>
+                <option value="0">Cualquiera</option><option value="1">1 estrella o más</option><option value="2">2 estrellas o más</option><option value="3">3 estrellas o más</option><option value="3.5">3,5 estrellas o más</option><option value="4">4 estrellas o más</option><option value="4.5">4,5 estrellas o más</option><option value="4.8">4,8 estrellas o más</option>
+            <option value="5">5 estrellas</option></select>
 
 
             <button
@@ -536,15 +242,10 @@ function tr_mostrar_aplicacion() {
                 Aplicar filtros
 
             </button>
-
-
-            <h3>
-                Lugares encontrados
-            </h3>
-
-
-            <div id="tr-resultados"></div>
-
+            <button type="button" id="tr-restablecer" class="tr-btn-secundario">Restablecer filtros</button>
+            <p id="tr-contador" aria-live="polite"></p>
+            <p class="tr-catalogo-nota">Consulta la unidad de cada precio en su ficha. Los precios desconocidos no cumplen filtros numéricos.</p>
+            <p class="tr-catalogo-nota">Datos: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors (ODbL)</a> y fuentes de cada ficha.</p>
         </aside>
 
 
@@ -684,6 +385,7 @@ function tr_mostrar_aplicacion() {
                 </div>
 
 
+                <div class="tr-grupo-campo"><h3>Paradas de mi ruta</h3><ol id="tr-paradas"></ol><p class="tr-catalogo-nota">Añade paradas desde la ficha de un lugar (máximo 23).</p></div>
                 <!-- BOTONES -->
 
                 <div class="tr-acciones-ruta">

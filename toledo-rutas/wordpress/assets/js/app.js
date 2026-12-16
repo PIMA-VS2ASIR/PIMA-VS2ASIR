@@ -76,99 +76,38 @@ document.addEventListener("DOMContentLoaded", function () {
             ? trDatos.osrmUrl
             : null;
 
-    const marcadores =
-        new Map();
-
-    // Catálogo de tipos de lugar
+    const marcadores = new Map();
+    const grupoLugares = typeof L.markerClusterGroup === "function" ? L.markerClusterGroup({chunkedLoading: false, maxClusterRadius: 45, spiderfyOnMaxZoom: true}) : L.layerGroup();
+    grupoLugares.addTo(mapa);
     const TIPOS = {
-
-        turismo: {
-            etiqueta: "Lugar turístico",
-            emoji: "🏛️",
-            color: "#8b5cf6"
-        },
-
-        naturaleza: {
-            etiqueta: "Parque o paseo",
-            emoji: "🌳",
-            color: "#22c55e"
-        },
-
-        restaurante: {
-            etiqueta: "Restaurante",
-            emoji: "🍽️",
-            color: "#f97316"
-        },
-
-        copas: {
-            etiqueta: "Bar de copas",
-            emoji: "🍸",
-            color: "#ec4899"
-        },
-
-        hotel: {
-            etiqueta: "Hotel",
-            emoji: "🏨",
-            color: "#0ea5e9"
-        },
-
-        museo: {
-            etiqueta: "Museo",
-            emoji: "🖼️",
-            color: "#eab308"
-        }
+        monumento: ["Monumento histórico", "🏛", "#2563eb"], museo: ["Museo", "🖼", "#9333ea"],
+        iglesia: ["Iglesia o catedral", "⛪", "#b8860b"], sinagoga: ["Sinagoga", "✡", "#b8860b"], mezquita: ["Mezquita", "☪", "#b8860b"], convento: ["Convento o monasterio", "✦", "#b8860b"],
+        muralla: ["Puerta o muralla", "🏰", "#2563eb"], puente: ["Puente histórico", "🌉", "#2563eb"], mirador: ["Mirador", "◉", "#ca8a04"], parque: ["Parque o jardín", "🌳", "#15803d"], naturaleza: ["Espacio natural", "🌿", "#15803d"], arqueologia: ["Yacimiento arqueológico", "🏺", "#2563eb"],
+        restaurante: ["Restaurante", "🍴", "#ea580c"], bar: ["Bar o taberna", "🍷", "#dc2626"], cafe: ["Cafetería", "☕", "#92400e"], dulce: ["Heladería o pastelería", "🍦", "#a16207"], cocteleria: ["Coctelería", "🍸", "#db2777"], pub: ["Pub", "♫", "#db2777"], discoteca: ["Discoteca", "♫", "#db2777"], comercial: ["Centro comercial", "🛍", "#475569"], ocio: ["Ocio", "🎭", "#0d9488"], cultura: ["Interés cultural", "📚", "#7c3aed"], turismo_info: ["Oficina de turismo", "ℹ", "#0e7490"], transporte: ["Estación de transporte", "🚉", "#64748b"], parking: ["Aparcamiento", "P", "#64748b"], hotel: ["Hotel", "🏨", "#0284c7"]
     };
-
-    function infoTipo(tipo) {
-
-        return TIPOS[tipo] || {
-            etiqueta:
-                "Establecimiento",
-
-            emoji:
-                "📍",
-
-            color:
-                "#64748b"
-        };
+    function infoTipo(tipo) { return TIPOS[tipo] || ["Lugar", "📍", "#64748b"]; }
+    function crearIconoLugar(lugar) {
+        const t=infoTipo(lugar.tipo);
+        return L.divIcon({className:"tr-marcador-lugar", html:`<span class="tr-icono-poi" style="background:${t[2]}">${t[1]}${lugar.destacado?'<b>★</b>':''}</span>`,iconSize:[32,32],iconAnchor:[16,16],popupAnchor:[0,-16]});
+    }
+    function puntoDeLugar(l) { return {id:l.id,tipo:"lugar",nombre:l.nombre,lat:l.lat,lng:l.lng}; }
+    function textoPrecio(l) {
+        if (typeof l.precio !== "number") return "Precio no disponible";
+        if(l.precio===0) return "Gratis";
+        return `${l.precio}${typeof l.precio_max==="number"&&l.precio_max!==l.precio?"–"+l.precio_max:""} €${l.unidad_precio?" / "+l.unidad_precio:""}`;
+    }
+    function urlSegura(u) { try { const x=new URL(u); return ["http:","https:"].includes(x.protocol)?x.href:null; } catch (_) {return null;} }
+    let paradas = [];
+    function renderParadas() {
+        const lista=document.getElementById("tr-paradas"); if(!lista)return; lista.replaceChildren();
+        paradas.forEach((p,i)=>{const li=document.createElement("li"); const text=document.createElement("span"); text.textContent=p.nombre; const b=document.createElement("button"); b.type="button"; b.textContent="Quitar"; b.addEventListener("click",()=>{paradas.splice(i,1);renderParadas();if(puntoOrigen&&puntoDestino)trazarRuta();});li.append(text,b);lista.append(li);});
+    }
+    function agregarParada(l) {
+        if(paradas.length>=23){mostrarMensajeRuta("Máximo 23 paradas intermedias.",true);return;}
+        if(paradas.some(p=>p.id===l.id)){mostrarMensajeRuta("Este lugar ya es una parada.",true);return;}
+        paradas.push(puntoDeLugar(l));renderParadas();if(puntoOrigen&&puntoDestino)trazarRuta();else mostrarMensajeRuta("Parada añadida. Selecciona origen y destino.");
     }
 
-    // Icono circular con emoji para los lugares
-    function crearIconoLugar(tipo) {
-
-        const t =
-            infoTipo(tipo);
-
-        return L.divIcon({
-
-            className:
-                "tr-marcador-lugar",
-
-            html:
-                `<div style="
-                    width:30px;
-                    height:30px;
-                    border-radius:50%;
-                    background:${t.color};
-                    border:2px solid #fff;
-                    box-shadow:0 1px 4px rgba(0,0,0,.5);
-                    display:flex;
-                    align-items:center;
-                    justify-content:center;
-                    font-size:16px;
-                    line-height:1;
-                ">${t.emoji}</div>`,
-
-            iconSize:
-                [30, 30],
-
-            iconAnchor:
-                [15, 15],
-
-            popupAnchor:
-                [0, -15]
-        });
-    }
 
     let seleccionActual =
         null;
@@ -189,10 +128,6 @@ document.addEventListener("DOMContentLoaded", function () {
         null;
 
     // Referencias DOM
-    const resultados =
-        document.getElementById(
-            "tr-resultados"
-        );
 
     const detalle =
         document.getElementById(
@@ -512,19 +447,8 @@ document.addEventListener("DOMContentLoaded", function () {
             controlRuta =
                 L.Routing.control({
 
-                    waypoints: [
-
-                        L.latLng(
-                            puntoOrigen.lat,
-                            puntoOrigen.lng
-                        ),
-
-                        L.latLng(
-                            puntoDestino.lat,
-                            puntoDestino.lng
-                        )
-
-                    ],
+                    waypoints: [puntoOrigen, ...paradas, puntoDestino].map(p => L.latLng(p.lat, p.lng)),
+                    addWaypoints: false,
 
                     router:
                         L.Routing.osrmv1({
@@ -566,69 +490,37 @@ document.addEventListener("DOMContentLoaded", function () {
                     collapsible:
                         true,
 
+                    // RUTA PRINCIPAL: AZUL
                     lineOptions: {
-
                         styles: [
                             {
-                                color:
-                                    "#38bdf8",
-
-                                opacity:
-                                    0.9,
-
-                                weight:
-                                    6
+                                color: "#38bdf8",
+                                opacity: 0.95,
+                                weight: 7
                             }
                         ]
                     },
 
-                    createMarker:
-                        function (
-                            i,
-                            wp
-                        ) {
+                    // RUTA ALTERNATIVA: NARANJA
+                    altLineOptions: {
+                        styles: [
+                            {
+                                color: "#f59e0b",
+                                opacity: 0.85,
+                                weight: 6
+                            }
+                        ]
+                    },
 
-                            const esOrigen =
-                                i === 0;
-
-                            const punto =
-                                esOrigen
-                                    ? puntoOrigen
-                                    : puntoDestino;
-
-                            const etiqueta =
-                                esOrigen
-                                    ? "Origen"
-                                    : "Destino";
-
-                            const letra =
-                                esOrigen
-                                    ? "A"
-                                    : "B";
-
-                            const clase =
-                                esOrigen
-                                    ? "origen"
-                                    : "destino";
-
-                            return L.marker(
-                                wp.latLng,
-                                {
-                                    icon:
-                                        crearIconoRuta(
-                                            clase,
-                                            letra
-                                        ),
-
-                                    draggable:
-                                        true
-                                }
-                            ).bindPopup(
-                                `<b>${etiqueta}:</b> ${punto.nombre}`
-                            );
-                        }
-
-                }).addTo(mapa);
+                createMarker: function (i, wp, total) {
+                    const esOrigen=i===0, esDestino=i===total-1;
+                    const punto=esOrigen?puntoOrigen:esDestino?puntoDestino:paradas[i-1];
+                    const etiqueta=esOrigen?"Origen":esDestino?"Destino":`Parada ${i}`;
+                    const letra=esOrigen?"A":esDestino?"B":String(i);
+                    const caja=document.createElement("span"); caja.textContent=etiqueta+": "+(punto?punto.nombre:"");
+                    return L.marker(wp.latLng,{icon:crearIconoRuta(esOrigen?"origen":esDestino?"destino":"parada",letra),draggable:esOrigen||esDestino}).bindPopup(caja);
+                }
+            }).addTo(mapa);
 
             controlRuta.on(
                 "routesfound",
@@ -667,6 +559,13 @@ document.addEventListener("DOMContentLoaded", function () {
                         mostrarMensajeRuta(
                             `✓ Ruta trazada: ${distanciaKm} km (~${minutos} min ${textosModo[modoActivo]}).`
                         );
+                    const points= ruta.inputWaypoints || (controlRuta && controlRuta.getWaypoints());
+                    const nombres=[puntoOrigen,...paradas,puntoDestino];
+                    if(points && points.length===nombres.length) {
+                        const serial=points.map((wp,i)=>{const p=wp.latLng||wp; const n=nombres[i]; const same=n&&Math.abs(n.lat-p.lat)<0.00005&&Math.abs(n.lng-p.lng)<0.00005;return {name:same?n.nombre:`Punto (${p.lat.toFixed(5)}, ${p.lng.toFixed(5)})`,lat:p.lat,lng:p.lng};});
+                        window.dispatchEvent(new CustomEvent("trt:route-calculated",{detail:{mode:modoActivo,origin:serial[0],destination:serial[serial.length-1],stops:serial.slice(1,-1),km:Number(distanciaKm),minutes:minutos,autoBridge:true}}));
+                    }
+
 
                     } else {
 
@@ -701,101 +600,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             );
 
-            controlRuta.on(
-                "waypointschanged",
-                function (e) {
-
-                    const wps =
-                        e.waypoints;
-
-                    if (
-                        wps &&
-                        wps.length >= 2
-                    ) {
-
-                        if (
-                            wps[0] &&
-                            wps[0].latLng
-                        ) {
-
-                            const nombreBaseOri =
-                                puntoOrigen &&
-                                puntoOrigen.nombre
-                                    ? puntoOrigen.nombre.replace(
-                                        "Cerca de ",
-                                        ""
-                                    )
-                                    : "Punto modificado en mapa";
-
-                            puntoOrigen = {
-
-                                tipo:
-                                    "mapa",
-
-                                nombre:
-                                    puntoOrigen &&
-                                    puntoOrigen.id
-                                        ? `Cerca de ${nombreBaseOri}`
-                                        : nombreBaseOri,
-
-                                lat:
-                                    wps[0].latLng.lat,
-
-                                lng:
-                                    wps[0].latLng.lng
-                            };
-
-                            if (selectOrigen) {
-
-                                selectOrigen.value =
-                                    "mapa";
-                            }
-                        }
-
-                        const ultimoIndice =
-                            wps.length - 1;
-
-                        if (
-                            wps[ultimoIndice] &&
-                            wps[ultimoIndice].latLng
-                        ) {
-
-                            const nombreBaseDest =
-                                puntoDestino &&
-                                puntoDestino.nombre
-                                    ? puntoDestino.nombre.replace(
-                                        "Cerca de ",
-                                        ""
-                                    )
-                                    : "Punto modificado en mapa";
-
-                            puntoDestino = {
-
-                                tipo:
-                                    "mapa",
-
-                                nombre:
-                                    puntoDestino &&
-                                    puntoDestino.id
-                                        ? `Cerca de ${nombreBaseDest}`
-                                        : nombreBaseDest,
-
-                                lat:
-                                    wps[ultimoIndice].latLng.lat,
-
-                                lng:
-                                    wps[ultimoIndice].latLng.lng
-                            };
-
-                            if (selectDestino) {
-
-                                selectDestino.value =
-                                    "mapa";
-                            }
-                        }
-                    }
-                }
-            );
+            controlRuta.on("waypointschanged",function(e){
+                if(miPeticionId!==peticionActualId || !e.waypoints || e.waypoints.length<2)return;
+                const w=e.waypoints;
+                function sync(p,wp,sel){if(!p||!wp||!wp.latLng)return p; const q=wp.latLng;if(Math.abs(p.lat-q.lat)<1e-8&&Math.abs(p.lng-q.lng)<1e-8)return p; if(sel)sel.value="mapa";return {tipo:"mapa",nombre:`Punto modificado (${q.lat.toFixed(5)}, ${q.lng.toFixed(5)})`,lat:q.lat,lng:q.lng};}
+                puntoOrigen=sync(puntoOrigen,w[0],selectOrigen);
+                puntoDestino=sync(puntoDestino,w[w.length-1],selectDestino);
+            });
 
         } catch (error) {
 
@@ -1245,6 +1056,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 puntoDestino =
                     temp;
+                paradas.reverse(); renderParadas();
 
                 if (selectOrigen) {
 
@@ -1323,6 +1135,8 @@ document.addEventListener("DOMContentLoaded", function () {
                         null;
                 }
 
+                peticionActualId++;
+                paradas = []; renderParadas();
                 puntoOrigen =
                     null;
 
@@ -1550,476 +1364,110 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     );
 
-    // 10. Mostrar detalle
-    function mostrarDetalle(
-        lugar
-    ) {
-
-        seleccionActual =
-            lugar.id;
-
+    // 10. Ficha ampliada, marcadores y filtros combinados
+    function mostrarDetalle(lugar) {
+        seleccionActual = lugar.id;
         detalle.replaceChildren();
+        const titulo = document.createElement("h2");
+        titulo.textContent = lugar.nombre;
+        detalle.append(titulo);
 
-        const titulo =
-            document.createElement(
-                "h2"
-            );
-
-        titulo.textContent =
-            lugar.nombre;
-
-        const tipo =
-            document.createElement(
-                "span"
-            );
-
-        tipo.className =
-            "tr-tipo";
-
-        tipo.textContent =
-            infoTipo(
-                lugar.tipo
-            ).etiqueta;
-
-        const direccion =
-            document.createElement(
-                "p"
-            );
-
-        direccion.textContent =
-            "Dirección: " +
-            lugar.direccion;
-
-        const valoracion =
-            document.createElement(
-                "p"
-            );
-
-        valoracion.textContent =
-            "Valoración: " +
-            lugar.valoracion +
-            " / 5";
-
-        const precio =
-            document.createElement(
-                "p"
-            );
-
-        if (
-            lugar.precio ===
-            0
-        ) {
-
-            precio.textContent =
-                "Precio: gratis";
-
-        } else if (
-            lugar.tipo ===
-            "hotel"
-        ) {
-
-            precio.textContent =
-                "Precio orientativo: desde " +
-                lugar.precio +
-                " € / noche";
-
-        } else if (
-            lugar.tipo ===
-            "restaurante"
-        ) {
-
-            precio.textContent =
-                "Precio orientativo: " +
-                lugar.precio +
-                " € por persona";
-
-        } else if (
-            lugar.tipo ===
-            "museo" ||
-            lugar.tipo ===
-            "turismo"
-        ) {
-
-            precio.textContent =
-                "Entrada orientativa: " +
-                lugar.precio +
-                " €";
-
-        } else {
-
-            precio.textContent =
-                "Precio orientativo: " +
-                lugar.precio +
-                " €";
+        function fila(contenedor, label, value) {
+            const p = document.createElement("p");
+            const b = document.createElement("strong");
+            b.textContent = label + ": ";
+            p.append(b, document.createTextNode(value ?? "No disponible"));
+            contenedor.append(p);
         }
-
-        const descripcion =
-            document.createElement(
-                "p"
-            );
-
-        descripcion.textContent =
-            lugar.descripcion;
-
-        const cajaAcciones =
-            document.createElement(
-                "div"
-            );
-
-        cajaAcciones.className =
-            "tr-acciones-lugar";
-
-        const btnFijarOrigen =
-            document.createElement(
-                "button"
-            );
-
-        btnFijarOrigen.type =
-            "button";
-
-        btnFijarOrigen.className =
-            "tr-btn-origen";
-
-        btnFijarOrigen.textContent =
-            "🟢 Salir desde aquí";
-
-        btnFijarOrigen.addEventListener(
-            "click",
-            function () {
-
-                establecerOrigen(
-                    {
-                        id:
-                            lugar.id,
-
-                        tipo:
-                            "lugar",
-
-                        nombre:
-                            lugar.nombre,
-
-                        lat:
-                            lugar.lat,
-
-                        lng:
-                            lugar.lng
-                    },
-
-                    true
-                );
-            }
-        );
-
-        const btnFijarDestino =
-            document.createElement(
-                "button"
-            );
-
-        btnFijarDestino.type =
-            "button";
-
-        btnFijarDestino.className =
-            "tr-btn-destino";
-
-        btnFijarDestino.textContent =
-            "🏁 Llegar aquí";
-
-        btnFijarDestino.addEventListener(
-            "click",
-            function () {
-
-                establecerDestino(
-                    {
-                        id:
-                            lugar.id,
-
-                        tipo:
-                            "lugar",
-
-                        nombre:
-                            lugar.nombre,
-
-                        lat:
-                            lugar.lat,
-
-                        lng:
-                            lugar.lng
-                    },
-
-                    true
-                );
-            }
-        );
-
-        cajaAcciones.appendChild(
-            btnFijarOrigen
-        );
-
-        cajaAcciones.appendChild(
-            btnFijarDestino
-        );
-
-        detalle.append(
-            titulo,
-            tipo,
-            direccion,
-            valoracion,
-            precio,
-            descripcion,
-            cajaAcciones
-        );
-
-        const marcador =
-            marcadores.get(
-                lugar.id
-            );
-
-        if (marcador) {
-
-            mapa.flyTo(
-                marcador.getLatLng(),
-                16
-            );
-
-            marcador.openPopup();
+        const resumen = document.createElement("div");
+        resumen.className = "tr-ficha-resumen";
+        const categoria = document.createElement("span");
+        categoria.className = "tr-tipo";
+        categoria.textContent = infoTipo(lugar.tipo)[0];
+        resumen.append(categoria);
+        if (lugar.destacado) {
+            const destacado = document.createElement("span");
+            destacado.className = "tr-ficha-destacado";
+            destacado.textContent = "★ Destacado";
+            resumen.append(destacado);
         }
+        fila(resumen, "Zona", lugar.zona);
+        fila(resumen, "Precio", textoPrecio(lugar));
+        const v = lugar.valoracion;
+        const valoracion = typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 5
+            ? "★".repeat(Math.round(v)) + "☆".repeat(5 - Math.round(v)) + ` ${v} / 5`
+            : "Sin valoración disponible";
+        if (typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 5) {
+            fila(resumen, "Valoración", valoracion);
+        }
+        detalle.append(resumen);
+
+        // Desplegable nativo: cerrado cada vez que se selecciona un lugar.
+        const informacion = document.createElement("details");
+        informacion.className = "tr-ficha-informacion";
+        const encabezado = document.createElement("summary");
+        encabezado.textContent = "Más información";
+        const cuerpo = document.createElement("div");
+        cuerpo.className = "tr-ficha-informacion-cuerpo";
+        cuerpo.tabIndex = 0;
+        cuerpo.setAttribute("role", "region");
+        cuerpo.setAttribute("aria-label", "Información del lugar");
+        informacion.append(encabezado, cuerpo);
+        fila(cuerpo, "Descripción", lugar.descripcion);
+        fila(cuerpo, "Subcategoría", lugar.subcategoria);
+        fila(cuerpo, "Barrio administrativo", lugar.barrio);
+        fila(cuerpo, "Dirección", lugar.direccion);
+        fila(cuerpo, "Horario", lugar.horario);
+        fila(cuerpo, "Valoración", valoracion);
+        fila(cuerpo, "Reseñas", lugar.resenas);
+        fila(cuerpo, "Fuente de valoración", lugar.fuente_valoracion);
+        fila(cuerpo, "Coordenadas", lugar.precision);
+        fila(cuerpo, "Estado", lugar.estado);
+        if (lugar.destacado) fila(cuerpo, "Popularidad", "★ Destacado · " + (lugar.criterio_popularidad || "Selección turística"));
+        fila(cuerpo, "Actualización", lugar.actualizado);
+        function link(label, u) {
+            const safe = urlSegura(u);
+            if (!safe) return;
+            const a = document.createElement("a");
+            a.href = safe;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = label;
+            cuerpo.append(a);
+        }
+        link("Web oficial / indicada por la fuente", lugar.web);
+        (lugar.fuente || []).forEach((u, i) => link("Fuente " + (i + 1), u));
+        const caja=document.createElement("div");caja.className="tr-acciones-lugar";
+        function accion(t,cl,fn){const b=document.createElement("button");b.type="button";b.className=cl;b.textContent=t;b.addEventListener("click",fn);caja.append(b);}
+        accion("🟢 Establecer como origen","tr-btn-origen",()=>establecerOrigen(puntoDeLugar(lugar),true));
+        accion("🏁 Establecer como destino","tr-btn-destino",()=>establecerDestino(puntoDeLugar(lugar),true));
+        accion("＋ Añadir a mi ruta","tr-btn-principal",()=>agregarParada(lugar)); detalle.append(caja, informacion);
+        const m=marcadores.get(lugar.id); if(m){if(grupoLugares.zoomToShowLayer&&grupoLugares.hasLayer(m))grupoLugares.zoomToShowLayer(m,()=>m.openPopup());else{mapa.flyTo(m.getLatLng(),16);m.openPopup();}}
     }
-
-    // 11. Marcadores
-    lugares.forEach(
-        function (lugar) {
-
-            const marcador =
-                L.marker(
-                    [
-                        lugar.lat,
-                        lugar.lng
-                    ],
-                    {
-                        icon:
-                            crearIconoLugar(
-                                lugar.tipo
-                            ),
-
-                        title:
-                            lugar.nombre
-                    }
-                );
-
-            marcador.bindPopup(
-                `<b>${lugar.nombre}</b><br>${infoTipo(lugar.tipo).etiqueta}<br>${lugar.direccion}`
-            );
-
-            marcador.on(
-                "click",
-                function () {
-
-                    mostrarDetalle(
-                        lugar
-                    );
-                }
-            );
-
-            marcadores.set(
-                lugar.id,
-                marcador
-            );
-        }
-    );
-
-    // 12. Filtros
-    function aplicarFiltros() {
-
-        const tipo =
-            tipoSelect
-                ? tipoSelect.value
-                : "todos";
-
-        const zona =
-            zonaSelect
-                ? zonaSelect.value
-                : "todas";
-
-        const precio =
-            precioSelect
-                ? precioSelect.value
-                : "todos";
-
-        const valoracion =
-            valoracionSelect
-                ? Number(
-                    valoracionSelect.value
-                )
-                : 0;
-
-        resultados.replaceChildren();
-
-        let visibles =
-            0;
-
-        let limites =
-            [];
-
-        const idsVisibles =
-            new Set();
-
-        lugares.forEach(
-            function (lugar) {
-
-                const coincideTipo =
-                    tipo ===
-                    "todos" ||
-                    lugar.tipo ===
-                    tipo;
-
-                const coincideZona =
-                    zona ===
-                    "todas" ||
-                    lugar.zona ===
-                    zona;
-
-                const coincidePrecio =
-                    precio ===
-                    "todos" ||
-                    lugar.precio <=
-                    Number(precio);
-
-                const coincideValoracion =
-                    lugar.valoracion >=
-                    valoracion;
-
-                const coincide =
-                    coincideTipo &&
-                    coincideZona &&
-                    coincidePrecio &&
-                    coincideValoracion;
-
-                const marcador =
-                    marcadores.get(
-                        lugar.id
-                    );
-
-                if (coincide) {
-
-                    idsVisibles.add(
-                        lugar.id
-                    );
-
-                    marcador.addTo(
-                        mapa
-                    );
-
-                    visibles++;
-
-                    limites.push(
-                        [
-                            lugar.lat,
-                            lugar.lng
-                        ]
-                    );
-
-                    const boton =
-                        document.createElement(
-                            "button"
-                        );
-
-                    boton.type =
-                        "button";
-
-                    boton.className =
-                        "tr-lugar";
-
-                    boton.textContent =
-                        infoTipo(
-                            lugar.tipo
-                        ).emoji +
-                        " " +
-                        lugar.nombre;
-
-                    boton.addEventListener(
-                        "click",
-                        function () {
-
-                            mostrarDetalle(
-                                lugar
-                            );
-                        }
-                    );
-
-                    resultados.appendChild(
-                        boton
-                    );
-
-                } else {
-
-                    mapa.removeLayer(
-                        marcador
-                    );
-                }
-            }
-        );
-
-        if (
-            seleccionActual !==
-            null &&
-            !idsVisibles.has(
-                seleccionActual
-            )
-        ) {
-
-            seleccionActual =
-                null;
-
-            detalle.replaceChildren();
-
-            const mensaje =
-                document.createElement(
-                    "p"
-                );
-
-            mensaje.textContent =
-                "Selecciona un lugar para ver su información y trazar rutas.";
-
-            detalle.appendChild(
-                mensaje
-            );
-        }
-
-        if (
-            limites.length >
-            0
-        ) {
-
-            mapa.fitBounds(
-                limites,
-                {
-                    padding:
-                        [30, 30],
-
-                    maxZoom:
-                        16
-                }
-            );
-        }
-
-        if (
-            visibles ===
-            0
-        ) {
-
-            const mensaje =
-                document.createElement(
-                    "p"
-                );
-
-            mensaje.textContent =
-                "No hay lugares con esos filtros.";
-
-            resultados.appendChild(
-                mensaje
-            );
-        }
+    lugares.forEach(function(lugar){
+        const marcador=L.marker([lugar.lat,lugar.lng],{icon:crearIconoLugar(lugar),title:lugar.nombre});
+        const popup=document.createElement("div"); const strong=document.createElement("strong");strong.textContent=lugar.nombre;popup.append(strong,document.createElement("br"),document.createTextNode(infoTipo(lugar.tipo)[0]+" · "+(lugar.direccion||lugar.zona||"")));
+        marcador.bindPopup(popup); marcador.on("click",()=>mostrarDetalle(lugar));marcadores.set(lugar.id,marcador);
+    });
+    function aplicarFiltros(ajustar=true){
+        const tipo=tipoSelect?.value||"todos",zona=zonaSelect?.value||"todas",precio=precioSelect?.value||"todos",valoracion=Number(valoracionSelect?.value||0);
+        const visibles=lugares.filter(l=>{
+            const tipoOk=tipo==="todos"||(tipo==="famosas"?l.destacado===true:tipo==="turismo"?["monumento","museo","iglesia","sinagoga","mezquita","convento","muralla","puente","mirador","arqueologia"].includes(l.tipo):tipo==="copas"?["bar","cocteleria","pub","discoteca"].includes(l.tipo):tipo==="museo"?(l.tipo==="museo"||l.subcategoria?.toLowerCase().includes("museo")):l.tipo===tipo);
+            const zonaOk=zona==="todas"||l.zona===zona||l.barrio===zona||(zona==="Casco Histórico"&&["Judería","Zona de Zocodover","Zona de la Catedral","Zona del Alcázar"].includes(l.zona));
+            const p=typeof l.precio_max==="number"?l.precio_max:l.precio;
+            const precioOk=precio==="todos"||(typeof p==="number"&&p<=Number(precio));
+            return tipoOk&&zonaOk&&precioOk&&(valoracion===0||(typeof l.valoracion==="number"&&l.valoracion>=valoracion));
+        });
+        grupoLugares.clearLayers(); const ms=visibles.map(l=>marcadores.get(l.id)); if(grupoLugares.addLayers)grupoLugares.addLayers(ms);else ms.forEach(m=>grupoLugares.addLayer(m));
+        const contador=document.getElementById("tr-contador");if(contador)contador.textContent=visibles.length ? `${visibles.length} lugares encontrados` : "No hay lugares con esos filtros.";
+        if(seleccionActual!==null&&!visibles.some(l=>l.id===seleccionActual)){seleccionActual=null;detalle.textContent="Selecciona un lugar para ver su información y trazar rutas.";}
+        if(ajustar&&visibles.length)mapa.fitBounds(visibles.map(l=>[l.lat,l.lng]),{padding:[30,30],maxZoom:16});
     }
+    document.getElementById("tr-restablecer")?.addEventListener("click",()=>{tipoSelect.value="todos";zonaSelect.value="todas";precioSelect.value="todos";valoracionSelect.value="0";aplicarFiltros();});
+    // Contrato explícito con el portal; las rutas antiguas sin paradas siguen siendo válidas.
+    window.addEventListener("trt:replay",function(e){const r=e.detail;const valid=p=>p&&typeof p.name==="string"&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&Math.abs(p.lat)<=90&&Math.abs(p.lng)<=180;if(!r||!valid(r.origin)||!valid(r.destination)||!["driving","bicycle","foot"].includes(r.mode)||(r.stops!==undefined&&(!Array.isArray(r.stops)||r.stops.length>23||!r.stops.every(valid))))return;const mk=p=>({tipo:"mapa",nombre:p.name,lat:p.lat,lng:p.lng});if(selectModo)selectModo.value=r.mode;puntoOrigen=mk(r.origin);puntoDestino=mk(r.destination);paradas=(Array.isArray(r.stops)?r.stops:[]).slice(0,23).map(mk);if(selectOrigen)selectOrigen.value="mapa";if(selectDestino)selectDestino.value="mapa";modoSeleccionMapa=null;renderParadas();trazarRuta();});
+    window.trtMapBridgeReady=true;
+    renderParadas();
 
     const btnAplicar =
         document.getElementById(
@@ -2030,7 +1478,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         btnAplicar.addEventListener(
             "click",
-            aplicarFiltros
+            () => aplicarFiltros()
         );
     }
 
@@ -2050,13 +1498,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             mapa.invalidateSize();
 
-            if (
-                typeof aplicarFiltros ===
-                "function"
-            ) {
-
-                aplicarFiltros();
-            }
         },
 
         1000
