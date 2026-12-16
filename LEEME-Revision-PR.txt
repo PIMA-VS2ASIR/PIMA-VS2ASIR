@@ -1,0 +1,11 @@
+PIMA-VS2ASIR | Revision local de Pull Requests
+
+1. Copia Revisar-PullRequest.bat y Revisar-PullRequest.ps1 en la raiz del repositorio.
+2. Ejecuta el BAT e introduce el numero del PR. Requiere Git para Windows, Git LFS y acceso al remoto origin.
+3. Se descargara refs/pull/NUMERO/head (el commit de la propuesta, no una fusion simulada con main).
+4. Cada revision crea una carpeta hermana independiente con el numero, commit y fecha. No cambia la rama actual ni realiza push, merge o aprobaciones.
+5. Revisa los cambios antes de ejecutar codigo. Usa un entorno de prueba aislado, sin secretos ni datos reales. Worktree no es un sandbox de seguridad. Docker puede compartir puertos, volumenes y nombres de contenedores con otras instalaciones.
+6. Si el PR cambia, vuelve a ejecutar el BAT para descargar una copia nueva. Comprueba el SHA antes de aprobar en GitHub.
+7. Para eliminar una copia: cierra editores y detiene sus servicios. Desde el repo original: git worktree list; luego git worktree remove "RUTA_COMPLETA". No uses --force si hay cambios sin guardar.
+
+El BAT usa ExecutionPolicy Bypass solo para el proceso de PowerShell que lanza. Revisa el script antes de ejecutarlo. No requiere instalar GitHub CLI. El codigo de los scripts existentes no se modifica.
